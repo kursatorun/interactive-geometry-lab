@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10141e">
+  <meta name="description" content="An interactive analytical geometry learning lab for university students.">
+  <title>Interactive Geometry Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Interactive Geometry Lab home">
+      <span class="brand-mark" aria-hidden="true">∠</span>
+      <span>geometry<span class="brand-light">lab</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#coordinates" aria-current="location"><span class="nav-number">01</span><span>Coordinates</span></a>
+      <a class="nav-link" href="#lines"><span class="nav-number">02</span><span>Lines</span></a>
+      <a class="nav-link" href="#circles"><span class="nav-number">03</span><span>Circles</span></a>
+    </nav>
+    <a class="header-cta" href="#quiz">Take the quiz <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero page-wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> A hands-on learning space</p>
+        <h1 id="hero-title">Make geometry<br> <span class="gradient-text">make sense.</span></h1>
+        <p class="hero-description">Explore the ideas behind analytical geometry. Adjust the math, watch it move, and build intuition one point at a time.</p>
+        <a class="button button-primary" href="#coordinates">Explore the lab <span aria-hidden="true">↓</span></a>
+        <div class="hero-meta"><span>01 / 03</span><span class="meta-line"></span><span>START WITH THE BASICS</span></div>
+      </div>
+      <div class="hero-art" aria-label="Decorative coordinate plane illustration">
+        <div class="art-label label-x">x</div>
+        <div class="art-label label-y">y</div>
+        <div class="art-axis axis-x"></div>
+        <div class="art-axis axis-y"></div>
+        <div class="art-grid"></div>
+        <div class="art-line"></div>
+        <div class="art-point point-one"><span>A</span></div>
+        <div class="art-point point-two"><span>B</span></div>
+        <span class="art-coordinate coordinate-one">(-3, 1)</span>
+        <span class="art-coordinate coordinate-two">(4, 5)</span>
+        <div class="art-distance"><span class="distance-icon">↗</span><span>distance<br><strong>between points</strong></span></div>
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+      </div>
+    </section>
+
+    <section class="path-strip" id="learning-path">
+      <div class="page-wrap path-inner">
+        <div><span class="section-kicker">YOUR LEARNING PATH</span><strong>Three ideas. One connected picture.</strong></div>
+        <div class="path-items">
+          <a class="path-item current" href="#coordinates"><span>01</span> Coordinates <i>→</i></a>
+          <a class="path-item upcoming" href="#lines"><span>02</span> Straight lines <i>↗</i></a>
+          <a class="path-item upcoming" href="#circles"><span>03</span> Circles <i>↗</i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="objectives page-wrap" aria-labelledby="objectives-title">
+      <div class="objectives-heading"><span class="section-kicker">LEARNING OBJECTIVES</span><h2 id="objectives-title">By the end, you can…</h2></div>
+      <div class="objective-item"><span>01</span><p>Measure the distance between two points.</p></div>
+      <div class="objective-item"><span>02</span><p>Interpret slope and intercepts from a line.</p></div>
+      <div class="objective-item"><span>03</span><p>Read a circle’s center and radius from its equation.</p></div>
+    </section>
+
+    <section class="lesson-section page-wrap" id="coordinates" aria-labelledby="coordinates-title">
+      <div class="lesson-intro">
+        <div class="lesson-number">01</div>
+        <div>
+          <p class="eyebrow">THE COORDINATE PLANE</p>
+          <h2 id="coordinates-title">Two points, <span class="gradient-text">one distance.</span></h2>
+          <p class="lesson-lede">Coordinates tell us exactly where a point lives. The distance formula measures the straight-line gap between any two points—no matter which direction they sit.</p>
+        </div>
+      </div>
+      <div class="lesson-grid">
+        <article class="card visualization-card">
+          <div class="card-heading">
+            <div><span class="card-overline">INTERACTIVE MODEL</span><h3>Move the points</h3></div>
+            <button class="button button-quiet" id="reset-distance" type="button"><span aria-hidden="true">↺</span> Reset</button>
+          </div>
+          <div class="graph-shell">
+            <svg id="distance-graph" class="graph" viewBox="0 0 560 440" role="img" aria-labelledby="distance-graph-title distance-graph-desc">
+              <title id="distance-graph-title">Coordinate plane showing points A and B</title>
+              <desc id="distance-graph-desc">Points A and B can be moved by changing their coordinate inputs.</desc>
+              <g id="distance-grid"></g>
+              <g id="distance-axes"></g>
+              <line id="distance-segment" class="graph-segment"></line>
+              <g id="distance-labels"></g>
+              <g id="distance-points"></g>
+            </svg>
+          </div>
+          <div class="graph-legend">
+            <span><i class="legend-dot point-a"></i> Point A</span>
+            <span><i class="legend-dot point-b"></i> Point B</span>
+            <span><i class="legend-line"></i> Distance</span>
+          </div>
+        </article>
+        <div class="lesson-side">
+          <article class="card controls-card">
+            <div class="card-heading compact-heading"><div><span class="card-overline">POINT COORDINATES</span><h3>Set your points</h3></div></div>
+            <div class="point-controls">
+              <fieldset class="point-fieldset">
+                <legend><span class="legend-dot point-a"></span> Point A</legend>
+                <label class="input-label" for="point-a-x">x-coordinate</label>
+                <input id="point-a-x" type="number" min="-10" max="10" step="0.5" value="-3" inputmode="decimal">
+                <label class="input-label" for="point-a-y">y-coordinate</label>
+                <input id="point-a-y" type="number" min="-10" max="10" step="0.5" value="1" inputmode="decimal">
+              </fieldset>
+              <fieldset class="point-fieldset">
+                <legend><span class="legend-dot point-b"></span> Point B</legend>
+                <label class="input-label" for="point-b-x">x-coordinate</label>
+                <input id="point-b-x" type="number" min="-10" max="10" step="0.5" value="4" inputmode="decimal">
+                <label class="input-label" for="point-b-y">y-coordinate</label>
+                <input id="point-b-y" type="number" min="-10" max="10" step="0.5" value="5" inputmode="decimal">
+              </fieldset>
+            </div>
+            <p class="validation-message" id="distance-validation" role="status" aria-live="polite"></p>
+            <div class="result-panel" aria-live="polite">
+              <span class="result-label">DISTANCE AB</span>
+              <strong id="distance-result">—</strong>
+              <span class="result-detail" id="distance-detail"></span>
+            </div>
+          </article>
+          <article class="formula-card">
+            <div class="formula-heading"><span class="formula-symbol">ƒ</span><div><span class="card-overline">THE DISTANCE FORMULA</span><h3>Turn the plane into numbers.</h3></div></div>
+            <p class="formula-equation">d = <span class="radical">√<span>(x₂ − x₁)² + (y₂ − y₁)²</span></span></p>
+            <p class="formula-note">It’s the Pythagorean theorem in coordinate form: the horizontal and vertical changes are the legs of a right triangle.</p>
+          </article>
+        </div>
+      </div>
+      <article class="worked-example">
+        <div class="example-icon">✳</div>
+        <div class="example-content"><span class="card-overline">WORKED EXAMPLE</span><h3>Find the distance from A(−3, 1) to B(4, 5).</h3><p>Substitute each coordinate, then simplify: <span class="inline-math">d = √[(4 − (−3))² + (5 − 1)²] = √(49 + 16) = √65 ≈ 8.06</span>.</p></div>
+        <span class="example-answer">√65 <small>≈ 8.06 units</small></span>
+      </article>
+    </section>
+
+    <section class="lesson-section lesson-divider page-wrap" id="lines" aria-labelledby="lines-title">
+      <div class="lesson-intro">
+        <div class="lesson-number number-cyan">02</div>
+        <div>
+          <p class="eyebrow">SLOPE &amp; INTERCEPTS</p>
+          <h2 id="lines-title">A line with <span class="gradient-text">direction.</span></h2>
+          <p class="lesson-lede">Slope measures how steeply a line rises or falls. In slope-intercept form, the y-intercept marks where it crosses the vertical axis. A vertical line has undefined slope, so we describe it with x = c instead.</p>
+        </div>
+      </div>
+      <div class="lesson-grid">
+        <article class="card visualization-card">
+          <div class="card-heading">
+            <div><span class="card-overline">INTERACTIVE MODEL</span><h3>Adjust the line</h3></div>
+            <button class="button button-quiet" id="reset-line" type="button"><span aria-hidden="true">↺</span> Reset</button>
+          </div>
+          <div class="graph-shell">
+            <svg id="line-graph" class="graph" viewBox="0 0 560 440" role="img" aria-labelledby="line-graph-title line-graph-desc">
+              <title id="line-graph-title">Graph of a straight line on a coordinate plane</title>
+              <desc id="line-graph-desc">The line updates when its slope, intercept, or vertical position changes.</desc>
+              <g id="line-grid"></g><g id="line-axes"></g>
+              <line id="line-plot" class="line-plot"></line>
+              <g id="line-annotation"></g>
+            </svg>
+          </div>
+          <div class="graph-legend"><span><i class="legend-line solid-line"></i> y = mx + b</span><span class="line-legend-note">Adjust values; see the line respond.</span></div>
+        </article>
+        <div class="lesson-side">
+          <article class="card controls-card">
+            <div class="card-heading compact-heading"><div><span class="card-overline">LINE PARAMETERS</span><h3>Set the equation</h3></div></div>
+            <label class="mode-toggle" for="vertical-line-enabled"><input id="vertical-line-enabled" type="checkbox"><span class="toggle-track" aria-hidden="true"></span><span>Use a vertical line</span></label>
+            <div class="line-controls">
+              <div class="control-field" id="slope-field"><label class="input-label" for="line-slope">Slope (m)</label><input id="line-slope" type="number" min="-10" max="10" step="0.5" value="1" inputmode="decimal"></div>
+              <div class="control-field" id="intercept-field"><label class="input-label" for="line-intercept">Y-intercept (b)</label><input id="line-intercept" type="number" min="-10" max="10" step="0.5" value="1" inputmode="decimal"></div>
+              <div class="control-field vertical-field" id="vertical-field" hidden><label class="input-label" for="line-x-value">X-coordinate (c)</label><input id="line-x-value" type="number" min="-10" max="10" step="0.5" value="2" inputmode="decimal"></div>
+            </div>
+            <p class="validation-message" id="line-validation" role="status" aria-live="polite"></p>
+            <div class="result-panel line-result" aria-live="polite"><span class="result-label">LINE EQUATION</span><strong id="line-equation">—</strong><span class="result-detail" id="line-detail"></span></div>
+            <div class="line-stats"><span>Slope <strong id="line-slope-value">1</strong></span><span>Y-intercept <strong id="line-intercept-value">1</strong></span></div>
+          </article>
+          <article class="formula-card cyan-formula">
+            <div class="formula-heading"><span class="formula-symbol">↗</span><div><span class="card-overline">SLOPE-INTERCEPT FORM</span><h3>Rise over run.</h3></div></div>
+            <p class="formula-equation">y = mx + b</p>
+            <p class="formula-note"><strong>m</strong> is the slope (change in y ÷ change in x). <strong>b</strong> is the y-intercept. A vertical line x = c has no defined slope and cannot be written in this form.</p>
+          </article>
+        </div>
+      </div>
+      <article class="worked-example">
+        <div class="example-icon cyan-icon">↗</div>
+        <div class="example-content"><span class="card-overline cyan-label">WORKED EXAMPLE</span><h3>Find the equation through (0, 1) with slope 2.</h3><p>The point is already on the y-axis, so b = 1. Substitute m = 2 and b = 1: <span class="inline-math">y = 2x + 1</span>. For every 1 unit right, the line rises 2 units.</p></div>
+        <span class="example-answer cyan-answer">y = 2x + 1<small>slope 2 · intercept 1</small></span>
+      </article>
+    </section>
+
+    <section class="lesson-section lesson-divider page-wrap" id="circles" aria-labelledby="circles-title">
+      <div class="lesson-intro">
+        <div class="lesson-number number-purple">03</div>
+        <div>
+          <p class="eyebrow">CENTER &amp; RADIUS</p>
+          <h2 id="circles-title">A circle, <span class="gradient-text">by design.</span></h2>
+          <p class="lesson-lede">Every point on a circle sits the same distance from its center. The standard equation encodes that center and shared radius in a compact form.</p>
+        </div>
+      </div>
+      <div class="lesson-grid">
+        <article class="card visualization-card">
+          <div class="card-heading">
+            <div><span class="card-overline">INTERACTIVE MODEL</span><h3>Shape the circle</h3></div>
+            <button class="button button-quiet" id="reset-circle" type="button"><span aria-hidden="true">↺</span> Reset</button>
+          </div>
+          <div class="graph-shell">
+            <svg id="circle-graph" class="graph" viewBox="0 0 560 440" role="img" aria-labelledby="circle-graph-title circle-graph-desc">
+              <title id="circle-graph-title">Circle plotted on a coordinate plane</title>
+              <desc id="circle-graph-desc">The circle’s center and radius update with the coordinate controls.</desc>
+              <g id="circle-grid"></g><g id="circle-axes"></g>
+              <circle id="circle-shape" class="circle-shape"></circle>
+              <line id="circle-radius-line" class="circle-radius-line"></line>
+              <g id="circle-annotation"></g>
+            </svg>
+          </div>
+          <div class="graph-legend"><span><i class="legend-dot circle-center-dot"></i> Center (h, k)</span><span><i class="legend-circle"></i> Radius r</span></div>
+        </article>
+        <div class="lesson-side">
+          <article class="card controls-card">
+            <div class="card-heading compact-heading"><div><span class="card-overline">CIRCLE PARAMETERS</span><h3>Set center &amp; radius</h3></div></div>
+            <div class="circle-controls">
+              <div class="control-field"><label class="input-label" for="circle-center-x">Center x (h)</label><input id="circle-center-x" type="number" min="-10" max="10" step="0.5" value="2" inputmode="decimal"></div>
+              <div class="control-field"><label class="input-label" for="circle-center-y">Center y (k)</label><input id="circle-center-y" type="number" min="-10" max="10" step="0.5" value="1" inputmode="decimal"></div>
+              <div class="control-field radius-field"><label class="input-label" for="circle-radius">Radius (r)</label><input id="circle-radius" type="number" min="0" max="10" step="0.5" value="4" inputmode="decimal"></div>
+            </div>
+            <p class="validation-message" id="circle-validation" role="status" aria-live="polite"></p>
+            <div class="result-panel circle-result" aria-live="polite"><span class="result-label">STANDARD EQUATION</span><strong id="circle-equation">—</strong><span class="result-detail" id="circle-detail"></span></div>
+            <div class="circle-stats"><span>Area <strong id="circle-area">—</strong></span><span>Circumference <strong id="circle-circumference">—</strong></span></div>
+          </article>
+          <article class="formula-card purple-formula">
+            <div class="formula-heading"><span class="formula-symbol">◯</span><div><span class="card-overline">STANDARD FORM</span><h3>Center plus radius.</h3></div></div>
+            <p class="formula-equation">(x − h)² + (y − k)² = r²</p>
+            <p class="formula-note">The center is (h, k), and r is the radius. A zero radius is a valid degenerate circle: just its center point.</p>
+          </article>
+        </div>
+      </div>
+      <article class="worked-example">
+        <div class="example-icon purple-icon">◯</div>
+        <div class="example-content"><span class="card-overline purple-label">WORKED EXAMPLE</span><h3>Write the equation for center (2, −1) and radius 3.</h3><p>Substitute h = 2, k = −1, and r² = 9: <span class="inline-math">(x − 2)² + (y + 1)² = 9</span>. The point (5, −1) is on the circle, exactly 3 units from its center.</p></div>
+        <span class="example-answer purple-answer">(x − 2)²<small>+ (y + 1)² = 9</small></span>
+      </article>
+    </section>
+
+    <section class="quiz-section" id="quiz" aria-labelledby="quiz-title">
+      <div class="page-wrap">
+        <div class="quiz-intro">
+          <div><p class="eyebrow">CHECK YOUR INTUITION</p><h2 id="quiz-title">Put it all <span class="gradient-text">together.</span></h2><p>Ten quick questions to check your understanding. Every answer comes with an explanation.</p></div>
+          <div class="quiz-score"><span>YOUR SCORE</span><strong id="quiz-score">0 <small>/ 10</small></strong></div>
+        </div>
+        <article class="quiz-card">
+          <div class="quiz-progress"><span id="quiz-progress-label">QUESTION 01 / 10</span><div class="progress-track"><span id="quiz-progress-bar"></span></div><span id="quiz-progress-count">0 answered</span></div>
+          <h3 id="quiz-question">Loading question…</h3>
+          <div id="quiz-options" class="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+          <div id="quiz-feedback" class="quiz-feedback" role="status" aria-live="polite" hidden></div>
+          <div class="quiz-actions"><span id="quiz-hint">Choose the best answer to see why.</span><button class="button button-primary" id="quiz-next" type="button" disabled>Check answer <span aria-hidden="true">→</span></button></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="page-wrap footer-inner"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">∠</span><span>geometry<span class="brand-light">lab</span></span></a><span>Build intuition. One equation at a time.</span><a class="footer-link" href="README.md">About this learning lab</a><span>MADE FOR THE CURIOUS <span class="footer-star">✳</span></span></div></footer>
+</body>
+</html>
