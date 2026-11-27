@@ -19,9 +19,9 @@
       <span>geometry<span class="brand-light">lab</span></span>
     </a>
     <nav class="main-nav" aria-label="Main navigation">
-      <a class="nav-link active" href="#coordinates" aria-current="location"><span class="nav-number">01</span><span>Coordinates</span></a>
-      <a class="nav-link" href="#lines"><span class="nav-number">02</span><span>Lines</span></a>
-      <a class="nav-link" href="#circles"><span class="nav-number">03</span><span>Circles</span></a>
+      <a class="nav-link active" href="#coordinates" aria-label="01 Coordinates" aria-current="location"><span class="nav-number">01</span><span>Coordinates</span></a>
+      <a class="nav-link" href="#lines" aria-label="02 Lines"><span class="nav-number">02</span><span>Lines</span></a>
+      <a class="nav-link" href="#circles" aria-label="03 Circles"><span class="nav-number">03</span><span>Circles</span></a>
     </nav>
     <a class="header-cta" href="#quiz">Take the quiz <span aria-hidden="true">↗</span></a>
   </header>
@@ -256,7 +256,7 @@
         </div>
         <article class="quiz-card">
           <div class="quiz-progress"><span id="quiz-progress-label">QUESTION 01 / 10</span><div class="progress-track"><span id="quiz-progress-bar"></span></div><span id="quiz-progress-count">0 answered</span></div>
-          <h3 id="quiz-question">Loading question…</h3>
+          <h3 id="quiz-question" aria-live="polite" aria-atomic="true">Loading question…</h3>
           <div id="quiz-options" class="quiz-options" role="group" aria-labelledby="quiz-question"></div>
           <div id="quiz-feedback" class="quiz-feedback" role="status" aria-live="polite" hidden></div>
           <div class="quiz-actions"><span id="quiz-hint">Choose the best answer to see why.</span><button class="button button-primary" id="quiz-next" type="button" disabled>Check answer <span aria-hidden="true">→</span></button></div>

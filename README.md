@@ -84,6 +84,30 @@ These are manual browser checks with expected outcomes; they are not an automate
 | Quiz | Answer all 10 questions and choose **Try again** | A final score is shown; the quiz restarts at question 1 with score 0. |
 | Layout/accessibility | Resize to a narrow viewport and navigate using Tab | Content reflows without horizontal overflow; controls have visible keyboard focus. |
 
+## Recorded verification
+
+Browser checks were run on 2026-11-27 against the local `index.html` in the integrated browser. Results below reflect observed output, not an automated test suite.
+
+| Check | Observed result |
+|---|---|
+| Initial and 3–4–5 distance calculations | A(−3, 1) to B(4, 5) displayed 8.06; (0, 0) to (3, 4) displayed 5. |
+| Identical points | Distance displayed 0 and the zero-distance notice appeared. |
+| Invalid and empty coordinates/parameters | Out-of-range and cleared values displayed a validation message, cleared the result, and hid the affected graph element for distance, line, and circle controls. |
+| Line calculations and vertical-line case | y = 2x − 3 displayed slope 2 and intercept −3; y = 2 rendered horizontal; x = 2 rendered vertical with undefined slope and no y-intercept. |
+| Circle calculation | Center (2, −1), radius 3 produced (x − 2)² + (y + 1)² = 9, area 28.27, and circumference 18.85. |
+| Zero-radius circle | Center (0, 0), radius 0 produced x² + y² = 0, area 0, circumference 0, and the degenerate-circle notice. |
+| Visualization resets | Distance, line, and circle reset controls restored their documented initial values and calculations. |
+| Quiz feedback and scoring | An incorrect answer highlighted the correct choice and explained the 3–4–5 calculation; answering all ten correctly produced 10/10; **Try again** returned to question 1 with score 0. |
+| Responsive layout | At viewport widths 320, 375, 768, 1024, and 1440 CSS pixels, document scroll width equalled the client width; no horizontal overflow was observed. |
+| Accessibility markup and load | All inputs had associated labels, IDs were unique, local fragment links resolved, mobile navigation links had explicit section names, and the changing quiz prompt is a polite live region. No browser page errors were observed on reload. Programmatic focus on an input was confirmed; physical/assistive-technology keyboard navigation was not fully verified in this browser session. |
+
+## Known limitations
+
+- There is no automated test runner or build pipeline; the test cases above were exercised manually in the browser.
+- Tab/Space key simulation was unreliable in the integrated browser session, so keyboard operation should also be checked with a physical keyboard and assistive technology before release. Native links, buttons, inputs, labels, and focus styles are provided.
+- The coordinate window is fixed at −10 to 10. Circles centered near the boundary with a large radius can extend beyond the plotted window and may be partially clipped.
+- Google Fonts require a network connection; the listed system font fallbacks remain available offline. A deployed GitHub Pages URL was not tested as part of this verification.
+
 ## References
 
 - OpenStax, *Precalculus 2e*—reference text for functions and analytic geometry: <https://openstax.org/details/books/precalculus-2e>
