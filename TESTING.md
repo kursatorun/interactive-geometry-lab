@@ -58,6 +58,21 @@ Assertions verify 50 unique IDs/prompts, ten questions per topic, the 3/4/3 easy
 | Mobile layout/menu | No horizontal overflow and menu opens/closes | At 320, 375, 768, 1024, and 1440 CSS-pixel viewport widths, document scroll width equalled client width. The mobile menu expanded and collapsed after selecting a section. |
 | Browser errors | No runtime errors during the observed load and interaction sequence | Final local browser run recorded zero page errors. This was a targeted check, not exhaustive error monitoring. |
 
+## Post-release live deployment verification
+
+The first live check found that the browser was reusing an older, cached `script.js` (22,160 characters) that did not expose the quiz API and failed while attaching an event listener. A cache-busted request returned the current script, confirming stale asset caching as the cause. The HTML now versions the CSS and JavaScript asset URLs with `?v=2.0.1`.
+
+After the follow-up GitHub Pages deployment:
+
+| Check | Actual |
+|---|---|
+| Deployment | GitHub Pages workflow for commit `17c77d6` completed successfully. |
+| Live assets | The page referenced `styles.css?v=2.0.1`, `math.js?v=2.0.1`, and `script.js?v=2.0.1`. |
+| Application runtime | `GeometryMath` and `GeometryQuiz` loaded, the quiz bank contained 50 questions, and the observed page-error list was empty. |
+| Deployed math test page | 24 passed; 0 failed. |
+| Deployed quiz test page | 12 passed; 0 failed. |
+| Live topic quiz | Coordinates started at Question 1 of 10 with four answer choices; answering displayed explanatory feedback and enabled the next-question control. |
+
 ## Resets exercised
 
 Coordinate values, line parameters, circle values, conic type/parameters, vector values, coordinate view, and quiz setup were reset during interaction checks. The module controls returned to their initial values and the default coordinate view.

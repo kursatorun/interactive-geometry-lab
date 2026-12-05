@@ -53,6 +53,14 @@ This log records development stages, not commit history. Git history and the Git
 - Corrected explanation sentence splitting so Turkish Roman-numeral ordinals such as “II. bölge” are not mistaken for sentence boundaries; added regression checks for both fixes.
 - Recorded actual results and outstanding checks in `TESTING.md`.
 
+## Stage 8 — Live cache issue and deployment verification
+
+- The first post-release live browser check loaded a cached pre-release `script.js`, which lacked the quiz API and failed during event-listener setup. A cache-busted request loaded the current source, identifying stale asset caching as the cause.
+- Added a release query version to the CSS and JavaScript asset URLs so browsers fetch the deployed files instead of reusing stale copies.
+- Verified the follow-up GitHub Pages deployment. The live page loaded both math and quiz APIs, reported 50 quiz questions, and produced no observed page errors.
+- Re-ran the deployed browser test pages: math tests reported 24 passed and 0 failed; quiz tests reported 12 passed and 0 failed. A live Coordinates quiz started at Question 1 of 10 and displayed answer feedback.
+- Recorded deployment results in `TESTING.md`. Physical touchscreen, full keyboard-only traversal, and assistive-technology checks remain outstanding.
+
 ## Decisions and outstanding review
 
 - No framework, package manager, backend, paid API, build step, or publishing change was needed.
