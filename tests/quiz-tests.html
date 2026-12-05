@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geometry Lab quiz checks</title>
+  <style>
+    body { max-width: 760px; margin: 32px auto; padding: 0 16px; font: 16px/1.5 system-ui, sans-serif; }
+    .pass { color: #176b3a; }.fail { color: #a21d2c; }
+    iframe { position: absolute; width: 1px; height: 1px; border: 0; clip-path: inset(50%); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Geometry Lab quiz checks</h1>
+    <p>Checks the local question bank structure and quiz selection/randomization helpers.</p>
+    <p id="summary" role="status" aria-live="polite">Loading quiz data…</p>
+    <ol id="results"></ol>
+  </main>
+  <iframe id="app-frame" src="../index.html" title="Quiz test fixture"></iframe>
+  <script src="quiz-tests.js"></script>
+</body>
+</html>

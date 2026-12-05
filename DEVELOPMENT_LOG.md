@@ -1,0 +1,61 @@
+# Development log
+
+This log records development stages, not commit history. Git history and the GitHub Pages workflow record release and deployment events.
+
+## Stage 1 — Inspect and plan
+
+- Read the existing `index.html`, `styles.css`, `script.js`, and `README.md` before changing the site.
+- The starting app had three lessons (coordinates, lines, circles), a dark responsive layout, and a ten-question quiz. It did not cover conics, vectors, bilingual settings, light theme, or a 30-question bank.
+- Inspected the supplied live website as a baseline. No live-site changes were made.
+- Planned to keep the project static and dependency-free, separate calculations from UI code, build the additional modules, then run mathematical and browser checks before writing up the results.
+
+## Stage 2 — Application structure and visual system
+
+- Replaced the page structure with an overview, sidebar navigation, and five lesson sections.
+- Added responsive layouts and CSS theme variables for dark and light appearance.
+- Kept HTML, CSS, JavaScript, and relative file paths compatible with static hosting.
+- Added English and Turkish interface strings with English as the default.
+
+## Stage 3 — Mathematical modules and calculations
+
+- Added `math.js` for distance, midpoint, quadrant, line classification/intersection, circle calculations and point position, conic parameters, and vector operations.
+- Added visual controls for coordinate points, zoom, snap, lines, circle and test point, conic type/orientation, and vector operations.
+- Added validation for non-finite/out-of-range values and invalid geometric parameters. Zero radius, identical points, vertical lines, and zero-length vectors receive explicit handling.
+- Added `tests/math-tests.html` and `tests/math-tests.js` as a package-free browser test page.
+
+## Stage 4 — Quiz and saved progress
+
+- Expanded the bilingual question bank to 50 unique items: ten per topic with three easy, four medium, and three hard questions in each.
+- Added randomized mixed (all 50) and topic/difficulty-filtered quizzes, shuffled options with the correct answer index kept aligned, step-by-step feedback, incorrect-answer review/retry, score and topic summaries, and browser-local progress/settings.
+- Kept progress local; no account or external database was added.
+
+## Stage 5 — Verification and corrections
+
+- Opened both browser test pages in the integrated browser; the math checks reported 24 passed and 0 failed, and the quiz-bank checks reported 10 passed and 0 failed.
+- Exercised module calculations and UI behavior in the integrated browser, including invalid values, zero radius, identical points, vertical and parallel lines, conic orientation, zero vectors, quiz filtering/completion, responsive widths, mobile navigation, keyboard point movement, graph drag/pan, zoom, and reset view.
+- Found that the vertical-line step text did not explicitly show the undefined slope. Updated it to display `m = undefined`.
+- Found that a filtered quiz could contain fewer than ten questions while the start button still said “Start 10-question quiz.” Made that button label match the available question count in both languages.
+- Added `tests/quiz-tests.html` to check bank size, topic/difficulty distribution, bilingual uniqueness, choice structure, answer-index alignment, filtering, and randomization.
+- Completed a 50-question mixed quiz using all 50 unique items: the browser showed 50/50, 100%, five topic rows, and no incorrect-answer items. Also completed a topic quiz with one intentional miss and retried that missed question successfully.
+- Reloaded the app and observed no browser console errors or page errors during the captured reload. This is not a claim about every browser or every possible interaction.
+
+## Stage 6 — Documentation
+
+- Replaced the outdated README content and created this log, `PROMPTS.md`, `TESTING.md`, and `PRESENTATION.md`.
+- Recorded observed outcomes separately from checks that remain outstanding.
+
+## Stage 7 — Final pre-release audit
+
+- Re-ran the standalone math checks (24 passed, 0 failed) and quiz-bank checks (12 passed, 0 failed).
+- Reviewed all 50 bilingual question records, answer choices, indexed answers, arithmetic/formula explanations, topic counts, and difficulty balance.
+- Rechecked navigation targets, duplicate IDs, associated input labels, English/Turkish UI text, theme/language behavior, module calculations and resets, edge cases, quiz feedback/retry, and the complete 50-question mixed quiz.
+- Corrected the document `lang` attribute when the interface language changes, so assistive technology receives the active language.
+- Corrected explanation sentence splitting so Turkish Roman-numeral ordinals such as “II. bölge” are not mistaken for sentence boundaries; added regression checks for both fixes.
+- Recorded actual results and outstanding checks in `TESTING.md`.
+
+## Decisions and outstanding review
+
+- No framework, package manager, backend, paid API, build step, or publishing change was needed.
+- The graph remains bounded to a visible coordinate window; objects outside it can be clipped.
+- Physical touchscreen behavior, full keyboard-only traversal, and assistive-technology use still need review.
+- The student should check the generated work and documentation against the course rubric and make any personal contributions or corrections required by the instructor.
