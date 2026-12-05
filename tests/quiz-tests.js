@@ -41,10 +41,9 @@
     })();
 
     test("50 total questions", () => equal(questions.length, 50));
-    test("question IDs and English prompts are unique", () => {
+    test("question IDs and prompts are unique in all three languages", () => {
       equal(new Set(questions.map((question) => question.id)).size, 50);
-      equal(new Set(questions.map((question) => question.prompt[0])).size, 50);
-      equal(new Set(questions.map((question) => question.prompt[1])).size, 50);
+      [0, 1, 2].forEach((language) => equal(new Set(questions.map((question) => question.prompt[language])).size, 50));
     });
     test("each topic has ten questions", () => {
       topics.forEach((topic) => equal(questions.filter((question) => question.topic === topic).length, 10));
@@ -54,11 +53,11 @@
         equal(questions.filter((question) => question.topic === topic && question.difficulty === difficulty).length, count);
       }));
     });
-    test("every item has bilingual prompts and step explanations", () => {
+    test("every item has prompts and step explanations in all three languages", () => {
       questions.forEach((question) => {
-        equal(question.prompt.length, 2);
-        equal(question.explanation.length, 2);
-        if (question.explanation.some((explanation) => explanation.trim().length < 20)) {
+        equal(question.prompt.length, 3);
+        equal(question.explanation.length, 3);
+        if (question.prompt.some((prompt) => !prompt.trim()) || question.explanation.some((explanation) => explanation.trim().length < 20)) {
           throw new Error(`${question.id} is missing a useful explanation`);
         }
       });
@@ -68,10 +67,11 @@
       const selector = appWindow.document.querySelector("#language-select");
       const originalLanguage = selector.value;
       try {
-        ["tr", "en"].forEach((language) => {
+        ["pl", "tr", "en"].forEach((language) => {
           selector.value = language;
           selector.dispatchEvent(new appWindow.Event("change", { bubbles: true }));
           equal(appWindow.document.documentElement.lang, language);
+          equal(JSON.parse(appWindow.localStorage.getItem("geometry-lab-settings-v2")).language, language);
         });
       } finally {
         selector.value = originalLanguage;
@@ -83,6 +83,62 @@
       equal(api.formatExplanation(explanation, "tr"), `Adım 1: ${explanation}`);
       equal(api.formatExplanation("İlk adım tamamlandı. İkinci adım tamamlandı.", "tr"), "Adım 1: İlk adım tamamlandı. Adım 2: İkinci adım tamamlandı.");
     });
+    test("Polish localization covers every interface string", () => {
+      const coverage = api.translationCoverage("pl");
+      equal(coverage.translated, coverage.total);
+      equal(coverage.missing.length, 0);
+    });
+    test("Polish explanation formatting recognizes accented sentence starts", () => {
+      equal(api.formatExplanation("Punkt leży w ćwiartce. Współrzędna x jest ujemna.", "pl"), "Krok 1: Punkt leży w ćwiartce. Krok 2: Współrzędna x jest ujemna.");
+    });
+    test("Polish interface and question bank render all required characters", () => {
+      const appWindow = readyEvent.currentTarget.contentWindow;
+      const appDocument = appWindow.document;
+      const selector = appDocument.querySelector("#language-select");
+      const originalLanguage = selector.value;
+      try {
+        selector.value = "pl";
+        selector.dispatchEvent(new appWindow.Event("change", { bubbles: true }));
+        const polishQuestions = questions.map((question) => [
+          question.prompt[2], question.explanation[2], ...question.options[2]
+        ].join(" ")).join(" ");
+        const content = `${appDocument.body.textContent} ${polishQuestions}`;
+        for (const character of "ąćęłńóśźż") {
+          if (!content.includes(character)) throw new Error(`missing Polish character ${character}`);
+        }
+        equal(appDocument.documentElement.lang, "pl");
+      } finally {
+        selector.value = originalLanguage;
+        selector.dispatchEvent(new appWindow.Event("change", { bubbles: true }));
+      }
+    });
+    test("Polish quiz counts use correct question forms", () => {
+      const appWindow = readyEvent.currentTarget.contentWindow;
+      const appDocument = appWindow.document;
+      const languageSelect = appDocument.querySelector("#language-select");
+      const topicSelect = appDocument.querySelector("#quiz-topic");
+      const difficultySelect = appDocument.querySelector("#quiz-difficulty");
+      const originalLanguage = languageSelect.value;
+      const originalTopic = topicSelect.value;
+      const originalDifficulty = difficultySelect.value;
+      try {
+        languageSelect.value = "pl";
+        languageSelect.dispatchEvent(new appWindow.Event("change", { bubbles: true }));
+        topicSelect.value = "coordinates";
+        difficultySelect.value = "easy";
+        difficultySelect.dispatchEvent(new appWindow.Event("change", { bubbles: true }));
+        equal(appDocument.querySelector("#start-quiz span").textContent, "Rozpocznij quiz: 3 pytania");
+        difficultySelect.value = "all";
+        difficultySelect.dispatchEvent(new appWindow.Event("change", { bubbles: true }));
+        equal(appDocument.querySelector("#start-quiz span").textContent, "Rozpocznij quiz: 10 pytań");
+      } finally {
+        languageSelect.value = originalLanguage;
+        languageSelect.dispatchEvent(new appWindow.Event("change", { bubbles: true }));
+        topicSelect.value = originalTopic;
+        difficultySelect.value = originalDifficulty;
+        topicSelect.dispatchEvent(new appWindow.Event("change", { bubbles: true }));
+      }
+    });
     test("each language has four distinct choices and one valid answer index", () => {
       questions.forEach((question) => {
         equal(question.answer, Math.floor(question.answer));
@@ -91,6 +147,7 @@
           equal(options.length, 4);
           equal(new Set(options).size, 4);
         });
+        equal(question.options.length, 3);
       });
     });
     test("mixed and topic-specific selection return all matching questions", () => {
@@ -112,11 +169,11 @@
         throw new Error("question order did not change");
       }
     });
-    test("shuffled answers preserve the correct option in both languages", () => {
+    test("shuffled answers preserve the correct option in all three languages", () => {
       let anyChoiceOrderChanged = false;
       questions.forEach((question) => {
         const prepared = api.prepareQuestion(question, shuffleRandom);
-        [0, 1].forEach((language) => equal(
+        [0, 1, 2].forEach((language) => equal(
           prepared.options[language][prepared.answer],
           question.options[language][question.answer]
         ));
@@ -125,6 +182,35 @@
         }
       });
       if (!anyChoiceOrderChanged) throw new Error("answer choices were not shuffled");
+    });
+    test("switching to Polish preserves the active question and answered feedback", () => {
+      const appWindow = readyEvent.currentTarget.contentWindow;
+      const appDocument = appWindow.document;
+      const selector = appDocument.querySelector("#language-select");
+      const originalLanguage = selector.value;
+      try {
+        appDocument.querySelector("#quiz-topic").value = "coordinates";
+        appDocument.querySelector("#start-quiz").click();
+        const progressBefore = appDocument.querySelector("#quiz-question-count").textContent.match(/\d+/g).join("/");
+        appDocument.querySelector("#quiz-options button").click();
+        const scoreBefore = appDocument.querySelector("#quiz-live-score").textContent.match(/\d+/)[0];
+        const answeredBefore = !appDocument.querySelector("#quiz-feedback").hidden;
+        selector.value = "pl";
+        selector.dispatchEvent(new appWindow.Event("change", { bubbles: true }));
+        equal(appDocument.documentElement.lang, "pl");
+        equal(appDocument.querySelector("#quiz-question-count").textContent.match(/\d+/g).join("/"), progressBefore);
+        equal(appDocument.querySelector("#quiz-live-score").textContent.match(/\d+/)[0], scoreBefore);
+        equal(!appDocument.querySelector("#quiz-feedback").hidden, answeredBefore);
+        if (!questions.some((question) => question.topic === "coordinates" && question.prompt[2] === appDocument.querySelector("#quiz-question").textContent)) {
+          throw new Error("the active question was not translated");
+        }
+        if (!appDocument.querySelector("#quiz-feedback").textContent.includes("Krok 1:")) {
+          throw new Error("the answer explanation was not translated");
+        }
+      } finally {
+        selector.value = originalLanguage;
+        selector.dispatchEvent(new appWindow.Event("change", { bubbles: true }));
+      }
     });
 
     document.querySelector("#summary").textContent = `${passed} passed; ${failed} failed.`;

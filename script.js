@@ -36,6 +36,319 @@
     incorrectCount: "Yanlış cevap sayısı: {count}",
     retryIncorrect: "Yanlış soruları tekrar çöz ({count})"
   });
+  Object.assign(text.en, {
+    pageTitle: "Geometry Lab — Interactive analytical geometry",
+    pageDescription: "Interactive analytical geometry lessons for first-year Computer Science students.",
+    brandHome: "Geometry Lab home",
+    sideNavLabel: "Learning modules",
+    lineGraphAria: "Graph of two lines",
+    circleGraphAria: "Circle and test point on a coordinate plane",
+    conicGraphAria: "Adjustable conic section graph",
+    vectorGraphAria: "Vector diagram on a coordinate plane",
+    quizHint: "Choose an answer to see the reasoning.",
+    seeResults: "See results",
+    pointKeyboardHint: "Use arrow keys to move."
+  });
+  Object.assign(text.tr, {
+    pageTitle: "Geometry Lab — Etkileşimli analitik geometri",
+    pageDescription: "Bilgisayar Bilimleri birinci sınıf öğrencileri için etkileşimli analitik geometri dersleri.",
+    brandHome: "Geometry Lab ana sayfa",
+    sideNavLabel: "Öğrenme modülleri",
+    lineGraphAria: "İki doğrunun grafiği",
+    circleGraphAria: "Koordinat düzleminde çember ve test noktası",
+    conicGraphAria: "Ayarlanabilir konik kesit grafiği",
+    vectorGraphAria: "Koordinat düzleminde vektör diyagramı",
+    quizHint: "Açıklamayı görmek için bir yanıt seçin.",
+    seeResults: "Sonuçları gör",
+    pointKeyboardHint: "Ok tuşlarıyla hareket ettirin."
+  });
+
+  text.pl = {
+    skip: "Przejdź do treści",
+    course: "ŚCIEŻKA NAUKI",
+    navHome: "Przegląd",
+    navCoordinates: "Współrzędne",
+    navLines: "Proste",
+    navCircles: "Okręgi",
+    navConics: "Krzywe stożkowe",
+    navVectors: "Wektory",
+    navQuiz: "Sprawdź wiedzę",
+    progressLabel: "TWÓJ POSTĘP",
+    progressEmpty: "Ukończ quiz, aby rozpocząć śledzenie postępów.",
+    courseFooter: "I ROK INFORMATYKI · GEOMETRIA ANALITYCZNA",
+    breadcrumbCourse: "Geometria analityczna",
+    languageLabel: "Język",
+    darkTheme: "Ciemny",
+    lightTheme: "Jasny",
+    switchLight: "Przełącz na jasny motyw",
+    switchDark: "Przełącz na ciemny motyw",
+    menuOpen: "Otwórz nawigację",
+    menuClose: "Zamknij nawigację",
+    overviewEyebrow: "UCZELNIA VIZJA · INFORMATYKA",
+    heroTitle: "Zobacz matematykę.<br><span>Wpraw pojęcia w ruch.</span>",
+    heroLede: "Interaktywny przewodnik po geometrii analitycznej. Odkrywaj punkty, proste, krzywe i wektory, a następnie wykorzystuj tę intuicję w programowaniu.",
+    startLearning: "Rozpocznij naukę",
+    interactiveModels: "5 MODUŁÓW INTERAKTYWNYCH",
+    freeOpen: "BEZPŁATNA I OTWARTA",
+    learningGoals: "CZEGO SIĘ NAUCZYSZ",
+    objectivesTitle: "Od współrzędnych do krzywych",
+    objectiveOneTitle: "Odczytuj układ współrzędnych",
+    objectiveOneText: "Wyznaczaj położenie punktów, rozpoznawaj ćwiartki oraz obliczaj odległość i środek odcinka.",
+    objectiveTwoTitle: "Rozumiej zależności",
+    objectiveTwoText: "Porównuj proste, określaj rodzaj ich przecięć i poznawaj geometrię okręgu.",
+    objectiveThreeTitle: "Modeluj obiekty matematyczne",
+    objectiveThreeText: "Poznawaj krzywe stożkowe i wykonuj działania na wektorach za pomocą wizualizacji.",
+    studyPath: "ŚCIEŻKA NAUKI",
+    chooseModule: "Wybierz moduł, aby rozpocząć",
+    moduleCoordDesc: "Położenie, odległość i środek odcinka",
+    moduleLinesDesc: "Współczynnik kierunkowy, równania i przecięcia",
+    moduleCircleDesc: "Środek, promień i położenie punktu",
+    moduleConicDesc: "Parabola, elipsa i hiperbola",
+    moduleVectorDesc: "Długość, iloczyny i kąty",
+    coordinateOverline: "UKŁAD KARTEZJAŃSKI",
+    coordinateTitle: "Gdzie znajduje się punkt?",
+    coordinateTheory: "Układ współrzędnych kartezjańskich tworzą dwie osie liczbowe przecinające się w początku układu. Punkt (x, y) wyznaczamy, przesuwając się o x jednostek poziomo, a następnie o y jednostek pionowo. Znaki x i y określają jego ćwiartkę.",
+    liveGraph: "WYKRES NA ŻYWO",
+    coordinateGraphTitle: "Przeciągnij punkt i odkrywaj",
+    zoomOut: "Oddal",
+    zoomIn: "Przybliż",
+    resetView: "Przywróć widok",
+    coordinateSvgTitle: "Interaktywny kartezjański układ współrzędnych",
+    coordinateSvgDesc: "Przeciągaj punkty A i B myszą lub dotykiem. Przeciągnij tło, aby przesunąć widok, lub użyj przycisków powiększania.",
+    snapGrid: "Przyciągaj do siatki",
+    graphHint: "Przeciągaj punkty · przeciągnij tło, aby przesunąć widok · przewijaj, aby zmienić powiększenie",
+    pointCoordinates: "WSPÓŁRZĘDNE PUNKTÓW",
+    adjustPoints: "Zmień położenie punktów",
+    reset: "Resetuj",
+    distance: "ODLEGŁOŚĆ",
+    midpoint: "ŚRODEK ODCINKA",
+    calculationSteps: "KOLEJNE KROKI OBLICZEŃ",
+    keyFormulas: "NAJWAŻNIEJSZE WZORY",
+    coordinateExample: "Przykład: A(−3; 1), B(4; 5) → d = √65 ≈ 8,06, a M = (0,5; 3).",
+    lineOverline: "WSPÓŁCZYNNIK KIERUNKOWY I PRZECIĘCIA",
+    lineTitle: "Jakie zależności łączą proste?",
+    lineTheory: "Prosta przechodząca przez dwa różne punkty ma współczynnik kierunkowy równy ilorazowi przyrostu y i przyrostu x. Dwie niepionowe proste są równoległe, gdy mają równe współczynniki kierunkowe, a prostopadłe, gdy ich iloczyn wynosi −1. Prosta pionowa ma nieokreślony współczynnik kierunkowy.",
+    lineGraphTitle: "Porównaj dwie proste",
+    lineHint: "Podaj dwa punkty prostej L₁ oraz współczynnik kierunkowy i wyraz wolny prostej L₂",
+    lineParameters: "PARAMETRY PROSTYCH",
+    lineOneHeading: "Prosta 1 przechodząca przez A i B",
+    lineTwoHeading: "PROSTA 2 · POSTAĆ KIERUNKOWA",
+    vertical: "Pionowa",
+    lineOneEquation: "RÓWNANIE L₁",
+    lineTwoEquation: "RÓWNANIE L₂",
+    relationship: "ZALEŻNOŚĆ",
+    lineExample: "Przykład: prosta o współczynniku kierunkowym 2 przechodząca przez (0, 1) ma równanie y = 2x + 1.",
+    circleOverline: "ŚRODEK I PROMIEŃ",
+    circleTitle: "Każdy punkt jest tak samo oddalony.",
+    circleTheory: "Okrąg to zbiór punktów odległych o stałą wartość r od jego środka (h, k). Porównaj odległość wybranego punktu od środka z r, aby ustalić, czy punkt leży wewnątrz okręgu, na nim, czy na zewnątrz.",
+    circleGraphTitle: "Poznaj promień",
+    circleParameters: "PARAMETRY OKRĘGU",
+    setCenterRadius: "Ustaw środek, promień i punkt testowy",
+    testPoint: "PUNKT TESTOWY P",
+    circleEquation: "RÓWNANIE OKRĘGU",
+    pointPosition: "POŁOŻENIE PUNKTU",
+    distanceFromCenter: "Odległość od środka",
+    circleArea: "Pole koła",
+    circumference: "Obwód okręgu",
+    circleAndPoint: "Okrąg i punkt testowy",
+    circleHint: "Wszystkie odległości są mierzone w tej samej skali.",
+    circleExample: "Przykład: środek (2; −1), r = 3 → (x − 2)² + (y + 1)² = 9.",
+    conicOverline: "KRZYWE OPISANE ODLEGŁOŚCIĄ",
+    conicTitle: "Jedno ognisko, dwa ogniska albo ich różnica.",
+    conicTheory: "Krzywe stożkowe opisują równania drugiego stopnia. Każdy punkt paraboli jest jednakowo oddalony od ogniska i kierownicy; suma odległości punktu elipsy od dwóch ognisk jest stała, a w hiperboli stała jest wartość bezwzględna różnicy tych odległości.",
+    conicGraphTitle: "Obserwuj kształt krzywej",
+    conicParameters: "PARAMETRY KRZYWYCH STOŻKOWYCH",
+    chooseConic: "Wybierz krzywą i ustaw jej parametry",
+    curveType: "Rodzaj krzywej",
+    parabola: "Parabola",
+    ellipse: "Elipsa",
+    hyperbola: "Hiperbola",
+    orientation: "Orientacja",
+    horizontal: "Pozioma",
+    conicHint: "Widoczny zakres wykresu: od −10 do 10 na każdej osi.",
+    equation: "RÓWNANIE",
+    standardForms: "POSTACIE KANONICZNE",
+    conicExample: "Przykład: y = (x − 1)² + 2 ma wierzchołek (1, 2) i ramiona skierowane ku górze.",
+    vectorOverline: "KIERUNEK I DŁUGOŚĆ",
+    vectorTitle: "Strzałki, na których można wykonywać działania.",
+    vectorTheory: "Wektor ma długość i kierunek. Dodawaj wektory, dodając odpowiadające sobie składowe. Iloczyn skalarny łączy składowe z kątem: A · B = |A||B| cos θ. Wektor zerowy nie ma określonego kąta.",
+    vectorGraphTitle: "Zobacz wektor wypadkowy",
+    vectorComponents: "SKŁADOWE WEKTORÓW",
+    setVectors: "Ustaw wektory A i B",
+    displayOperation: "Pokaż wektor wypadkowy",
+    addition: "A + B (dodawanie)",
+    subtraction: "A − B (odejmowanie)",
+    magnitudeA: "DŁUGOŚĆ |A|",
+    magnitudeB: "DŁUGOŚĆ |B|",
+    resultantVector: "Wektor wypadkowy",
+    resultant: "wypadkowa",
+    vectorHint: "Początki obu wektorów znajdują się w początku układu.",
+    vectorExample: "Przykład: A = (3, 2), B = (1, 4) → A + B = (4, 6), A · B = 11.",
+    quizOverline: "ĆWICZ I SPRAWDŹ WIEDZĘ",
+    quizTitle: "Sprawdź, co już wiesz",
+    quizIntro: "Wybierz poziom trudności i temat, a następnie rozwiąż zestaw pytań. Informacja zwrotna wyjaśnia tok rozumowania, a nie tylko podaje odpowiedź.",
+    difficulty: "Poziom trudności",
+    allLevels: "Wszystkie poziomy",
+    easy: "Łatwy",
+    medium: "Średni",
+    hard: "Trudny",
+    topic: "Temat",
+    allTopics: "Quiz mieszany — wszystkie tematy",
+    startQuiz: "Rozpocznij quiz: {count}",
+    savedLocally: "ZAPISANO NA TYM URZĄDZENIU",
+    learningProgress: "Postępy w nauce",
+    progressPrivacy: "Historia quizów pozostaje w tej przeglądarce. Nie potrzebujesz konta.",
+    quizzesCompleted: "Ukończone quizy",
+    bestScore: "Najlepszy wynik",
+    topicPerformance: "WYNIKI WEDŁUG TEMATU",
+    clearProgress: "Usuń zapisane postępy",
+    nextQuestion: "Następne pytanie",
+    tryAgain: "Spróbuj ponownie",
+    footerCourse: "· UCZELNIA VIZJA · INFORMATYKA",
+    aboutProject: "O projekcie",
+    footerTagline: "UCZ SIĘ, WPRAWIAJĄC MATEMATYKĘ W RUCH",
+    noAttempts: "Nie ukończono jeszcze żadnego quizu.",
+    noTopicResults: "Rozwiąż quiz, aby zobaczyć wyniki dla poszczególnych tematów.",
+    selectedQuestions: "Wybrano {count} z {available} dostępnych pytań.",
+    questionCount: "PYTANIE {current} Z {total}",
+    quizScore: "Wynik: {score}",
+    correct: "Dobrze!",
+    notQuite: "Niestety, to nie ta odpowiedź.",
+    finalScore: "Twój wynik: {score} z {total} ({percent}%).",
+    topicResult: "{topic}: {correct}/{total}",
+    perfect: "Świetna robota!",
+    keepPracticing: "Robisz postępy — ćwicz dalej.",
+    retryPrompt: "Wybierz inny poziom trudności lub temat, aby rozwiązać kolejny zestaw.",
+    progressCleared: "Zapisane postępy w nauce zostały usunięte.",
+    storageError: "Pamięć przeglądarki jest niedostępna. Postępy nie zostaną zachowane po zamknięciu strony.",
+    invalidValue: "Wartość pola „{field}” musi być skończoną liczbą z zakresu od {min} do {max}.",
+    identicalPoints: "Punkty są identyczne. Odległość wynosi zero, a jeden punkt nie wyznacza jednoznacznie prostej.",
+    axisOrigin: "początek układu",
+    xAxis: "osi x",
+    yAxis: "osi y",
+    quadrant: "Ćwiartka {value}",
+    pointOnAxis: "Na {axis}",
+    circleInside: "wewnątrz okręgu",
+    circleOn: "na okręgu",
+    circleOutside: "na zewnątrz okręgu",
+    radiusZero: "Promień równy zero: okrąg jest pojedynczym punktem.",
+    lineNeedPoints: "Wybierz dwa różne punkty, aby wyznaczyć pierwszą prostą.",
+    relationParallel: "Proste równoległe — brak punktu przecięcia",
+    relationCoincident: "Proste pokrywają się — mają nieskończenie wiele punktów wspólnych",
+    relationPerpendicular: "Proste prostopadłe",
+    relationIntersecting: "Proste przecinają się",
+    relationUndefined: "Jednoznaczną prostą wyznaczają dwa różne punkty.",
+    intersectionAt: "Punkt przecięcia: ({x}; {y}).",
+    noIntersection: "Brak jednego punktu przecięcia.",
+    slopeUndefined: "nieokreślony",
+    verticalLine: "Prosta pionowa x = {x}",
+    lineFormula: "y = {slope}x {sign} {intercept}",
+    lineFormulaNoIntercept: "y = {slope}x",
+    slopeStep: "m₁ = (y₂ − y₁)/(x₂ − x₁) = ({y2} − ({y1}))/({x2} − ({x1})) = {slope}.",
+    lineInterceptStep: "b₁ = y₁ − m₁x₁ = {intercept}.",
+    relationStep: "Porównaj współczynniki kierunkowe i wyrazy wolne. {relation}",
+    invalidCircle: "Promień nie może być ujemny; wszystkie wartości muszą być skończone i mieścić się w podanych zakresach.",
+    zeroVectorAngle: "nieokreślony (wektor zerowy nie ma kierunku)",
+    zeroVectorSteps: "Co najmniej jeden wektor ma zerową długość, dlatego kąt nie jest określony.",
+    conicInvalid: "Podaj skończone wartości z dozwolonego zakresu; a i b muszą być większe od zera.",
+    conicNotVisible: "Wybrana krzywa nie przecina widocznego obszaru wykresu.",
+    conicParabolaEquation: "y = {a}(x − {h})² + {k}",
+    conicEllipseEquation: "(x − {h})²/{a2} + (y − {k})²/{b2} = 1",
+    conicHyperbolaEquation: "(x − {h})²/{a2} − (y − {k})²/{b2} = 1",
+    parabolaSteps: "Wierzchołek ma współrzędne ({h}; {k}), a współczynnik a = {a}. Podstaw wartości do wzoru y = a(x − h)² + k.",
+    ellipseSteps: "Środek: ({h}; {k}); półosie: a = {a}, b = {b}. Suma znormalizowanych kwadratów wynosi 1.",
+    hyperbolaSteps: "Środek: ({h}; {k}); półoś poprzeczna a = {a}, półoś sprzężona b = {b}. Kwadraty występują ze znakami przeciwnymi.",
+    vectorSteps: "A = ({ax}; {ay}), B = ({bx}; {by}). |A| = √({ax}² + {ay}²) = {ma}; |B| = √({bx}² + {by}²) = {mb}.",
+    vectorProductStep: "A · B = ({ax})({bx}) + ({ay})({by}) = {dot}.",
+    vectorAngleStep: "cos θ = (A · B)/(|A||B|) = {ratio}; θ = {angle}°.",
+    vectorResultStep: "A {operation} B = ({x}; {y}).",
+    distanceSteps: "Δx = {dx}; Δy = {dy}. d = √({dx}² + {dy}²) = {distance}. Środek odcinka = (({ax} + {bx})/2; ({ay} + {by})/2) = ({mx}; {my}).",
+    mobileNavLabel: "Moduły nauki",
+    clearConfirm: "Czy usunąć zapisane wyniki quizów i statystyki tematów z tej przeglądarki?",
+    conicVertex: "Wierzchołek ({h}; {k})",
+    ellipseCenter: "Środek ({h}; {k})",
+    hyperbolaCenter: "Środek ({h}; {k})",
+    pageError: "Nie można rozpocząć obliczeń geometrycznych, ponieważ moduł matematyczny nie został załadowany.",
+    reviewIncorrect: "Błędne odpowiedzi",
+    yourAnswer: "Twoja odpowiedź: {answer}",
+    correctAnswer: "Prawidłowa odpowiedź: {answer}",
+    incorrectCount: "Liczba błędnych odpowiedzi: {count}",
+    retryIncorrect: "Powtórz błędne odpowiedzi ({count})",
+    pageTitle: "Geometry Lab — interaktywna geometria analityczna",
+    pageDescription: "Interaktywne lekcje geometrii analitycznej dla studentów pierwszego roku informatyki.",
+    brandHome: "Strona główna Geometry Lab",
+    sideNavLabel: "Moduły nauki",
+    lineGraphAria: "Wykres dwóch prostych",
+    circleGraphAria: "Okrąg i punkt testowy w układzie współrzędnych",
+    conicGraphAria: "Wykres krzywej stożkowej z regulowanymi parametrami",
+    vectorGraphAria: "Wektory w układzie współrzędnych",
+    quizHint: "Wybierz odpowiedź, aby zobaczyć wyjaśnienie.",
+    seeResults: "Zobacz wyniki",
+    pointKeyboardHint: "Użyj klawiszy strzałek, aby przesunąć punkt."
+  };
+
+  const polishQuizTranslations = {
+    coordinates: [
+      { prompt: "Jaka jest odległość między punktami (0, 0) i (3, 4)?", options: ["3", "5", "7", "12"], explanation: "Z twierdzenia Pitagorasa: d = √(3² + 4²) = √25 = 5." },
+      { prompt: "W której ćwiartce leży punkt (−2, 5)?", options: ["I", "II", "III", "IV"], explanation: "Współrzędna x jest ujemna, a y dodatnia, więc punkt leży w II ćwiartce." },
+      { prompt: "Jaki jest środek odcinka o końcach (−2, 4) i (6, 0)?", options: ["(2, 2)", "(4, 2)", "(2, 4)", "(−4, 2)"], explanation: "Oblicz średnią współrzędnych osobno: ((−2 + 6)/2, (4 + 0)/2) = (2, 2)." },
+      { prompt: "Jaka jest odległość między punktami (−1, −2) i (2, 2)?", options: ["3", "4", "√7", "5"], explanation: "Przyrosty współrzędnych wynoszą 3 i 4, więc odległość to √(3² + 4²) = 5." },
+      { prompt: "Punkt leży 5 jednostek bezpośrednio nad punktem (1, 2). Jakie ma współrzędne?", options: ["(6, 2)", "(1, 7)", "(1, −3)", "(4, 6)"], explanation: "Położenie bezpośrednio nad punktem zachowuje x i zwiększa y o 5: (1, 2 + 5) = (1, 7)." },
+      { prompt: "Środek odcinka AB ma współrzędne (2, 3). Jeśli A = (−1, 5), jakie są współrzędne B?", options: ["(3, 1)", "(4, 6)", "(5, 1)", "(5, 6)"], explanation: "B = 2M − A = (4 − (−1), 6 − 5) = (5, 1)." },
+      { prompt: "W której ćwiartce leży punkt (3, −4)?", options: ["I", "II", "III", "IV"], explanation: "Krok 1: x = 3 jest dodatnie, a y = −4 jest ujemne. Krok 2: Znaki (+, −) wskazują IV ćwiartkę." },
+      { prompt: "Jaka jest odległość od punktu (−2, 1) do punktu (4, 9)?", options: ["8", "9", "√52", "10"], explanation: "Krok 1: Δx = 4 − (−2) = 6, a Δy = 9 − 1 = 8. Krok 2: d = √(6² + 8²) = √100 = 10." },
+      { prompt: "Jaki jest środek odcinka o końcach (3, −5) i (−1, 7)?", options: ["(2, 1)", "(1, 1)", "(1, −1)", "(−2, 6)"], explanation: "Krok 1: Średnia współrzędnych x wynosi (3 + (−1))/2 = 1. Krok 2: Średnia współrzędnych y wynosi (−5 + 7)/2 = 1, więc środek to (1, 1)." },
+      { prompt: "Punkt leży 10 jednostek bezpośrednio nad punktem (2, 1). Jakie ma współrzędne?", options: ["(12, 1)", "(2, −9)", "(2, 11)", "(8, 7)"], explanation: "Krok 1: Punkt leżący bezpośrednio nad nim ma tę samą współrzędną x, czyli 2. Krok 2: Do y dodaj 10: 1 + 10 = 11, zatem punkt to (2, 11)." }
+    ],
+    lines: [
+      { prompt: "Jaki jest współczynnik kierunkowy prostej y = 3x − 2?", options: ["−2", "3", "2", "−3"], explanation: "W równaniu y = mx + b współczynnik przy x, czyli m, jest równy 3." },
+      { prompt: "Które równanie opisuje prostą pionową x = −4?", options: ["x = −4", "y = −4", "y = −4x", "x + y = −4"], explanation: "Wszystkie punkty prostej pionowej mają tę samą współrzędną x, dlatego jej równanie to x = −4." },
+      { prompt: "Jaki jest współczynnik kierunkowy prostej przechodzącej przez punkty (1, 2) i (4, 8)?", options: ["1", "3", "2", "6"], explanation: "m = (8 − 2)/(4 − 1) = 6/3 = 2." },
+      { prompt: "W jakim punkcie przecinają się proste y = x + 1 i y = −x + 5?", options: ["(1, 2)", "(3, 4)", "(4, 1)", "(2, 3)"], explanation: "Przyrównaj równania: x + 1 = −x + 5, więc 2x = 4, x = 2, a y = 3." },
+      { prompt: "Prosta ma współczynnik kierunkowy 2. Jaki współczynnik kierunkowy ma prosta do niej prostopadła?", options: ["−1/2", "1/2", "−2", "2"], explanation: "Współczynniki kierunkowe prostych prostopadłych mają iloczyn −1, zatem drugi współczynnik wynosi −1/2." },
+      { prompt: "Która prosta jest równoległa do y = −3x + 2 i przechodzi przez punkt (0, 5)?", options: ["y = 3x + 5", "y = −3x − 5", "y = −3x + 5", "y = ⅓x + 5"], explanation: "Proste równoległe mają równe współczynniki kierunkowe. Zachowaj współczynnik −3 i użyj podanego wyrazu wolnego 5." },
+      { prompt: "Jaki jest współczynnik kierunkowy prostej y = −2x + 7?", options: ["7", "−2", "2", "−7"], explanation: "Krok 1: Porównaj równanie z postacią y = mx + b. Krok 2: Współczynnik przy x to m = −2, więc współczynnik kierunkowy wynosi −2." },
+      { prompt: "Jakie jest równanie prostej o współczynniku kierunkowym −4, przechodzącej przez punkt (2, 3)?", options: ["y = −4x + 3", "y = 4x − 5", "y = −4x + 11", "y = −4x − 5"], explanation: "Krok 1: Zapisz y = mx + b dla m = −4. Krok 2: Podstaw punkt (2, 3): 3 = −4(2) + b, więc b = 11, a równanie to y = −4x + 11." },
+      { prompt: "Jakie jest równanie poziomej prostej przechodzącej przez punkt (−3, 5)?", options: ["y = 5", "x = −3", "y = −3", "x = 5"], explanation: "Krok 1: Na prostej poziomej współrzędna y jest stała. Krok 2: Dla tego punktu y = 5, więc równanie to y = 5, a współczynnik kierunkowy wynosi 0." },
+      { prompt: "W jakim punkcie proste x = 3 i y = 2x − 1 się przecinają?", options: ["(3, 2)", "(1, 3)", "(3, 4)", "(3, 5)"], explanation: "Krok 1: Prosta pionowa ustala x = 3. Krok 2: Podstaw tę wartość do drugiego równania: y = 2(3) − 1 = 5, więc punkt przecięcia to (3, 5)." }
+    ],
+    circles: [
+      { prompt: "Jaki jest promień okręgu, jeśli r² = 25?", options: ["25", "−5", "5", "10"], explanation: "Promień jest nieujemny, zatem r = √25 = 5." },
+      { prompt: "Jaki jest środek okręgu opisanego równaniem (x − 2)² + (y + 3)² = 16?", options: ["(2, −3)", "(−2, 3)", "(2, 3)", "(−2, −3)"], explanation: "Porównaj z równaniem (x − h)² + (y − k)² = r²: h = 2 i k = −3." },
+      { prompt: "Jaki jest obwód okręgu o promieniu 3?", options: ["3π", "6π", "9π", "12π"], explanation: "Obwód okręgu wynosi C = 2πr = 2π(3) = 6π." },
+      { prompt: "Czy punkt (1, 1) leży wewnątrz okręgu o środku (0, 0) i promieniu r = 2, na nim czy na zewnątrz?", options: ["Na okręgu", "Na zewnątrz", "W środku", "Wewnątrz"], explanation: "Odległość punktu od środka wynosi √2, czyli mniej niż 2, więc punkt leży wewnątrz okręgu." },
+      { prompt: "Okrąg o środku (2, −1) przechodzi przez punkt (5, 3). Ile wynosi r²?", options: ["7", "16", "25", "49"], explanation: "r² = (5 − 2)² + (3 − (−1))² = 9 + 16 = 25." },
+      { prompt: "Jakie jest pole koła o promieniu 0?", options: ["0", "π", "Nieokreślone", "1"], explanation: "Pole koła wynosi A = πr², więc dla r = 0 pole jest równe 0. Okrąg redukuje się do jednego punktu." },
+      { prompt: "Jaki jest promień okręgu, gdy r² = 49?", options: ["49", "−7", "14", "7"], explanation: "Krok 1: Wyciągnij pierwiastek: |r| = √49 = 7. Krok 2: Promień nie może być ujemny, więc r = 7." },
+      { prompt: "Które równanie opisuje okrąg o środku (−2, 3) i promieniu 4?", options: ["(x + 2)² + (y − 3)² = 16", "(x − 2)² + (y + 3)² = 4", "(x + 2)² + (y − 3)² = 4", "(x − 2)² + (y − 3)² = 16"], explanation: "Krok 1: Użyj wzoru (x − h)² + (y − k)² = r². Krok 2: Podstaw h = −2, k = 3 i r = 4, aby otrzymać (x + 2)² + (y − 3)² = 16." },
+      { prompt: "Jakie jest pole koła o promieniu 5?", options: ["10π", "25π", "5π", "50π"], explanation: "Krok 1: Użyj wzoru A = πr². Krok 2: Dla r = 5 otrzymujemy A = π(5²) = 25π jednostek kwadratowych." },
+      { prompt: "Okrąg o środku (1, 3) przechodzi przez punkt (4, 7). Ile wynosi r²?", options: ["16", "20", "25", "49"], explanation: "Krok 1: Przyrosty współrzędnych to Δx = 4 − 1 = 3 i Δy = 7 − 3 = 4. Krok 2: r² = Δx² + Δy² = 9 + 16 = 25." }
+    ],
+    conics: [
+      { prompt: "Jakie współrzędne ma wierzchołek paraboli y = (x − 2)² + 1?", options: ["(−2, 1)", "(2, −1)", "(−2, −1)", "(2, 1)"], explanation: "W postaci wierzchołkowej y = a(x − h)² + k wierzchołek ma współrzędne (h, k), czyli tutaj (2, 1)." },
+      { prompt: "Które równanie opisuje elipsę o środku w początku układu współrzędnych?", options: ["x²/9 + y²/4 = 1", "x²/9 − y²/4 = 1", "y = x²", "x² + y² = 0"], explanation: "W równaniu elipsy dwa dodatnie wyrażenia kwadratowe sumują się do 1." },
+      { prompt: "Jakie są długości półosi elipsy x²/9 + y²/4 = 1?", options: ["9 i 4", "3 i 4", "3 i 2", "√3 i √2"], explanation: "Mianowniki to a² = 9 i b² = 4, więc długości półosi wynoszą 3 i 2." },
+      { prompt: "W której postaci kanonicznej wyrażenia kwadratowe występują ze znakami przeciwnymi?", options: ["Elipsa", "Hiperbola", "Okrąg", "Parabola"], explanation: "W równaniu hiperboli różnica wyrażeń kwadratowych jest równa 1." },
+      { prompt: "Jakie są wierzchołki hiperboli x²/25 − y²/9 = 1?", options: ["(0, ±3)", "(±5, ±3)", "(±3, 0)", "(±5, 0)"], explanation: "Oś poprzeczna jest pozioma, a = √25 = 5, zatem wierzchołki to (±5, 0)." },
+      { prompt: "Jaka jest odległość środka elipsy od ogniska c, gdy a = 5 i b = 3?", options: ["2", "4", "8", "√34"], explanation: "Dla elipsy, w której a ≥ b, c² = a² − b² = 25 − 9 = 16, więc c = 4." },
+      { prompt: "Jakie współrzędne ma wierzchołek paraboli y = −2(x + 1)² + 3?", options: ["(−1, 3)", "(1, 3)", "(−1, −3)", "(2, 1)"], explanation: "Krok 1: Porównaj z postacią y = a(x − h)² + k. Krok 2: Ponieważ x + 1 = x − (−1), h = −1 i k = 3, więc wierzchołek to (−1, 3)." },
+      { prompt: "Jaka jest długość dużej półosi elipsy x²/16 + y²/9 = 1?", options: ["3", "4", "9", "16"], explanation: "Krok 1: Długości półosi wynoszą √16 = 4 i √9 = 3. Krok 2: Większa z nich, czyli długość dużej półosi, wynosi 4." },
+      { prompt: "Jakie są wierzchołki hiperboli (y − 1)²/9 − (x + 2)²/4 = 1?", options: ["(−5, 1) i (1, 1)", "(−2, −2) i (−2, 2)", "(−2, 4) i (−2, −2)", "(−2, 1) i (−2, 4)"], explanation: "Krok 1: Dodatni składnik z y oznacza pionową oś poprzeczną i środek (−2, 1). Krok 2: a = √9 = 3, więc przesuń się o 3 jednostki w górę i w dół: wierzchołki to (−2, 4) i (−2, −2)." },
+      { prompt: "Ile wynosi y dla x = 3 w równaniu paraboli y = 2(x − 1)² − 3?", options: ["1", "3", "4", "5"], explanation: "Krok 1: Podstaw x = 3: y = 2(3 − 1)² − 3. Krok 2: Oblicz: y = 2(4) − 3 = 5." }
+    ],
+    vectors: [
+      { prompt: "Jaka jest długość (norma) wektora (3, 4)?", options: ["4", "6", "5", "7"], explanation: "√(3² + 4²) = √25 = 5." },
+      { prompt: "Ile wynosi suma wektorów (1, 2) + (3, −1)?", options: ["(4, 1)", "(2, 3)", "(4, 3)", "(3, −2)"], explanation: "Dodaj odpowiadające sobie składowe: (1 + 3, 2 + (−1)) = (4, 1)." },
+      { prompt: "Ile wynosi iloczyn skalarny wektorów (2, 1) i (3, 4)?", options: ["10", "12", "11", "14"], explanation: "2·3 + 1·4 = 6 + 4 = 10." },
+      { prompt: "Jaki jest kąt między wektorami (1, 0) i (0, 1)?", options: ["0°", "45°", "60°", "90°"], explanation: "Ich iloczyn skalarny wynosi 0, więc cos θ = 0 i θ = 90°." },
+      { prompt: "Ile wynosi różnica wektorów (4, 3) − (1, 5)?", options: ["(5, 8)", "(3, 8)", "(3, −2)", "(−3, 2)"], explanation: "Odejmij odpowiadające sobie składowe: (4 − 1, 3 − 5) = (3, −2)." },
+      { prompt: "Jaki jest kąt między wektorami (1, 1) i (1, −1)?", options: ["90°", "0°", "45°", "180°"], explanation: "Ich iloczyn skalarny wynosi 1 − 1 = 0. Niezerowe wektory o iloczynie skalarnym równym 0 są prostopadłe." },
+      { prompt: "Jaka jest długość (norma) wektora (−3, 4)?", options: ["1", "4", "5", "7"], explanation: "Krok 1: Kwadraty składowych to (−3)² = 9 i 4² = 16. Krok 2: |v| = √(9 + 16) = 5." },
+      { prompt: "Ile wynosi iloczyn skalarny wektorów (1, −2) i (4, 3)?", options: ["−2", "2", "10", "−10"], explanation: "Krok 1: Pomnóż odpowiadające sobie składowe: 1·4 = 4 i (−2)·3 = −6. Krok 2: Dodaj wyniki: 4 + (−6) = −2." },
+      { prompt: "Ile wynosi suma wektorów (−2, 5) + (4, −3)?", options: ["(2, 8)", "(−6, 2)", "(2, −2)", "(2, 2)"], explanation: "Krok 1: Dodaj składowe x: −2 + 4 = 2. Krok 2: Dodaj składowe y: 5 + (−3) = 2. Suma wynosi (2, 2)." },
+      { prompt: "Jaki jest kąt między wektorami (1, 0) i (√3, 1)?", options: ["60°", "30°", "45°", "90°"], explanation: "Krok 1: Iloczyn skalarny wynosi √3, a długości wektorów to 1 i 2. Krok 2: cos θ = √3/(1·2) = √3/2, zatem θ = 30°." }
+    ]
+  };
 
   const topics = ["coordinates", "lines", "circles", "conics", "vectors"];
   const topicKey = { coordinates: "navCoordinates", lines: "navLines", circles: "navCircles", conics: "navConics", vectors: "navVectors" };
@@ -96,13 +409,18 @@
   quizBank.forEach((question) => {
     quizTopicCounts[question.topic] = (quizTopicCounts[question.topic] || 0) + 1;
     question.id = `${question.topic}-${quizTopicCounts[question.topic]}`;
+    const polish = polishQuizTranslations[question.topic][quizTopicCounts[question.topic] - 1];
+    question.prompt.push(polish.prompt);
+    question.options.push(polish.options);
+    question.explanation.push(polish.explanation);
   });
 
   window.GeometryQuiz = Object.freeze({
     questions: quizBank,
     selectQuestions: (filters, random) => selectQuizQuestions(filters, random),
     prepareQuestion: (question, random) => randomizeQuestionAnswers(question, random),
-    formatExplanation: formatQuizExplanation
+    formatExplanation: formatQuizExplanation,
+    translationCoverage
   });
 
   let coordinateView = { centerX: 0, centerY: 0, zoom: 1 };
@@ -120,6 +438,17 @@
     return source.replace(/\{(\w+)\}/g, (match, name) => values[name] === undefined ? match : String(values[name]));
   }
 
+  function localeIndex() {
+    return language === "tr" ? 1 : language === "pl" ? 2 : 0;
+  }
+
+  function translationCoverage(locale) {
+    const catalog = text[locale];
+    const keys = Object.keys(text.en);
+    const missing = keys.filter((key) => !catalog || typeof catalog[key] !== "string" || !catalog[key].trim());
+    return { total: keys.length, translated: keys.length - missing.length, missing };
+  }
+
   function number(value, places = 2) {
     if (!Number.isFinite(value)) return "—";
     return M.round(value, places).toFixed(Number.isInteger(M.round(value, places)) ? 0 : places);
@@ -127,7 +456,7 @@
 
   function localizedNumber(value, places = 2) {
     const formatted = number(value, places);
-    return language === "tr" ? formatted.replace(".", ",") : formatted;
+    return language === "en" ? formatted : formatted.replace(".", ",");
   }
 
   function svgNode(tag, attrs = {}, content) {
@@ -173,6 +502,9 @@
 
   function applyLanguage() {
     document.documentElement.lang = language;
+    document.title = tr("pageTitle");
+    const description = $('meta[name="description"]');
+    if (description) description.content = tr("pageDescription");
     $$("[data-i18n]").forEach((element) => {
       const key = element.dataset.i18n;
       if (text[language][key]) element.innerHTML = text[language][key];
@@ -180,6 +512,17 @@
     $$("[data-i18n-placeholder]").forEach((element) => {
       element.placeholder = tr(element.dataset.i18nPlaceholder);
     });
+    $$("[data-i18n-aria-label]").forEach((element) => {
+      element.setAttribute("aria-label", tr(element.dataset.i18nAriaLabel));
+    });
+    [
+      ["#zoom-out", "zoomOut"],
+      ["#zoom-in", "zoomIn"],
+      ["#line-graph", "lineGraphAria"],
+      ["#circle-graph", "circleGraphAria"],
+      ["#conic-graph", "conicGraphAria"],
+      ["#vector-graph", "vectorGraphAria"]
+    ].forEach(([selector, key]) => $(selector).setAttribute("aria-label", tr(key)));
     $("#language-select").value = language;
     $("#current-section").textContent = tr($("#current-section").dataset.i18n || "navHome");
     $("#mobile-menu").setAttribute("aria-label", tr($("#mobile-menu").getAttribute("aria-expanded") === "true" ? "menuClose" : "menuOpen"));
@@ -314,7 +657,8 @@
   }
 
   function formatPoint(point) {
-    return `(${localizedNumber(point.x)}, ${localizedNumber(point.y)})`;
+    const separator = language === "pl" ? "; " : ", ";
+    return `(${localizedNumber(point.x)}${separator}${localizedNumber(point.y)})`;
   }
 
   function quadrantLabel(point) {
@@ -358,7 +702,7 @@
     segment.setAttribute("x2", pb.x); segment.setAttribute("y2", pb.y);
     segment.removeAttribute("visibility");
     const makePoint = (name, value, position, pointClass) => {
-      const group = svgNode("g", { tabindex: 0, role: "button", "aria-label": `${name} ${formatPoint(value)}. Use arrow keys to move.`, "aria-keyshortcuts": "ArrowUp ArrowDown ArrowLeft ArrowRight", "data-point": name.toLowerCase() });
+      const group = svgNode("g", { tabindex: 0, role: "button", "aria-label": `${name} ${formatPoint(value)}. ${tr("pointKeyboardHint")}`, "aria-keyshortcuts": "ArrowUp ArrowDown ArrowLeft ArrowRight", "data-point": name.toLowerCase() });
       group.append(svgNode("circle", { cx: position.x, cy: position.y, r: 7, class: pointClass }));
       return group;
     };
@@ -369,8 +713,8 @@
     $("#coordinate-labels").replaceChildren(
       svgNode("text", { x: pa.x + 10, y: pa.y - 11, class: "plot-label" }, `A ${formatPoint(a)}`),
       svgNode("text", { x: pb.x + 10, y: pb.y - 11, class: "plot-label" }, `B ${formatPoint(b)}`),
-      svgNode("text", { x: pa.x + 8, y: pa.y + 18, class: "plot-label" }, `(${localizedNumber(a.x)}, ${localizedNumber(a.y)})`),
-      svgNode("text", { x: pb.x + 8, y: pb.y + 18, class: "plot-label" }, `(${localizedNumber(b.x)}, ${localizedNumber(b.y)})`)
+      svgNode("text", { x: pa.x + 8, y: pa.y + 18, class: "plot-label" }, formatPoint(a)),
+      svgNode("text", { x: pb.x + 8, y: pb.y + 18, class: "plot-label" }, formatPoint(b))
     );
     setError("#coordinate-error", a.x === b.x && a.y === b.y ? tr("identicalPoints") : "");
     setText("#coordinate-distance", localizedNumber(d));
@@ -786,9 +1130,9 @@
   }
 
   function formatQuizExplanation(explanation, targetLanguage) {
-    if (/^(Step|Adım) 1:/.test(explanation)) return explanation;
-    const stepLabel = targetLanguage === "tr" ? "Adım" : "Step";
-    return explanation.split(/(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ])/u).filter(Boolean)
+    if (/^(Step|Adım|Krok) 1:/.test(explanation)) return explanation;
+    const stepLabel = targetLanguage === "tr" ? "Adım" : targetLanguage === "pl" ? "Krok" : "Step";
+    return explanation.split(/(?<=[.!?])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻÇĞİÖŞÜ])/u).filter(Boolean)
       .map((step, index) => `${stepLabel} ${index + 1}: ${step}`)
       .join(" ");
   }
@@ -805,8 +1149,19 @@
     const available = availableQuizQuestions().length;
     const count = available;
     setText("#quiz-bank-count", tr("selectedQuestions", { count, available }));
-    $("#start-quiz").querySelector("span").textContent = tr("startQuiz").replace(/\d+/, String(count));
+    const countLabel = language === "pl" ? polishQuestionCount(count) : String(count);
+    const startLabel = tr("startQuiz");
+    $("#start-quiz").querySelector("span").textContent = startLabel.includes("{count}")
+      ? startLabel.replace("{count}", countLabel)
+      : startLabel.replace(/\d+/, String(count));
     $("#start-quiz").disabled = available === 0;
+  }
+
+  function polishQuestionCount(count) {
+    const lastTwo = count % 100;
+    const last = count % 10;
+    const noun = count === 1 ? "pytanie" : last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14) ? "pytania" : "pytań";
+    return `${count} ${noun}`;
   }
 
   function startQuiz(questions) {
@@ -826,9 +1181,9 @@
       quizAnswered = false;
       quizSelectedIndex = null;
     }
-    $("#quiz-question").textContent = question.prompt[language === "tr" ? 1 : 0];
+    $("#quiz-question").textContent = question.prompt[localeIndex()];
     $("#quiz-options").replaceChildren();
-    question.options[language === "tr" ? 1 : 0].forEach((option, index) => {
+    question.options[localeIndex()].forEach((option, index) => {
       const button = document.createElement("button");
       button.type = "button"; button.className = "quiz-option"; button.textContent = option;
       button.addEventListener("click", () => answerQuiz(index));
@@ -837,7 +1192,7 @@
     $("#quiz-feedback").hidden = true; $("#quiz-feedback").textContent = "";
     $("#quiz-next").disabled = true;
     $("#quiz-next").querySelector("span").textContent = tr("nextQuestion");
-    setText("#quiz-hint", language === "tr" ? "En iyi yanıtı seçin; açıklama gösterilecektir." : "Choose the best answer to see the reasoning.");
+    setText("#quiz-hint", tr("quizHint"));
     setText("#quiz-question-count", tr("questionCount", { current: quizIndex + 1, total: activeQuiz.length }));
     setText("#quiz-live-score", tr("quizScore", { score: quizScore }));
     $("#quiz-progress-fill").style.width = `${quizIndex / activeQuiz.length * 100}%`;
@@ -845,7 +1200,7 @@
   }
 
   function quizSolution(question) {
-    const explanation = question.explanation[language === "tr" ? 1 : 0];
+    const explanation = question.explanation[localeIndex()];
     return formatQuizExplanation(explanation, language);
   }
 
@@ -862,7 +1217,7 @@
     $("#quiz-feedback").className = `quiz-feedback ${correct ? "feedback-correct" : "feedback-incorrect"}`;
     $("#quiz-feedback").hidden = false;
     $("#quiz-next").disabled = false;
-    $("#quiz-next").querySelector("span").textContent = quizIndex === activeQuiz.length - 1 ? (language === "tr" ? "Sonuçları gör" : "See results") : tr("nextQuestion");
+    $("#quiz-next").querySelector("span").textContent = quizIndex === activeQuiz.length - 1 ? tr("seeResults") : tr("nextQuestion");
   }
 
   function answerQuiz(selectedIndex) {
@@ -910,11 +1265,11 @@
     review.replaceChildren(...incorrectQuestions.map(({ question, selectedIndex }) => {
       const item = document.createElement("li");
       const prompt = document.createElement("strong");
-      prompt.textContent = question.prompt[language === "tr" ? 1 : 0];
+      prompt.textContent = question.prompt[localeIndex()];
       const yourAnswer = document.createElement("p");
-      yourAnswer.textContent = tr("yourAnswer", { answer: question.options[language === "tr" ? 1 : 0][selectedIndex] });
+      yourAnswer.textContent = tr("yourAnswer", { answer: question.options[localeIndex()][selectedIndex] });
       const correctAnswer = document.createElement("p");
-      correctAnswer.textContent = tr("correctAnswer", { answer: question.options[language === "tr" ? 1 : 0][question.answer] });
+      correctAnswer.textContent = tr("correctAnswer", { answer: question.options[localeIndex()][question.answer] });
       const explanation = document.createElement("p");
       explanation.textContent = quizSolution(question);
       item.append(prompt, yourAnswer, correctAnswer, explanation);
@@ -1033,7 +1388,7 @@
       return;
     }
     const settings = readStorage(STORAGE.settings, {});
-    language = settings.language === "tr" ? "tr" : "en";
+    language = ["en", "pl", "tr"].includes(settings.language) ? settings.language : "en";
     theme = settings.theme === "light" ? "light" : "dark";
     const stored = readStorage(STORAGE.progress, null);
     if (stored && Number.isFinite(stored.attempts) && Number.isFinite(stored.best) && stored.byTopic && typeof stored.byTopic === "object") savedProgress = stored;
@@ -1062,7 +1417,7 @@
     $("#reset-vectors").addEventListener("click", resetVectors);
 
     $("#language-select").addEventListener("change", (event) => {
-      language = event.target.value === "tr" ? "tr" : "en";
+      language = ["en", "pl", "tr"].includes(event.target.value) ? event.target.value : "en";
       saveSettings(); applyLanguage();
     });
     $("#theme-toggle").addEventListener("click", () => { theme = theme === "dark" ? "light" : "dark"; applyTheme(); });

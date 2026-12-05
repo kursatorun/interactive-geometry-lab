@@ -19,10 +19,10 @@ Opened `tests/quiz-tests.html`, which loads the app in a local iframe and checks
 
 | Result | Actual |
 |---|---|
-| Passed | 12 |
+| Passed | 16 |
 | Failed | 0 |
 
-Assertions verify 50 unique IDs/prompts, ten questions per topic, the 3/4/3 easy/medium/hard split, bilingual prompts/solutions, four distinct options and a valid answer index, all-mixed/topic/difficulty selection sizes, shuffled question order, preservation of the correct option when choices are shuffled, language metadata updates, and safe Turkish sentence splitting. The mathematical answers and all distractors were reviewed manually for each of the 50 questions. The review found exactly one correct choice per question; that content review is not a machine proof.
+The preceding v2.0 audit reported 12 passing checks. After adding Polish, the current quiz/localization page reported **17 passed, 0 failed**. Assertions verify 50 unique IDs and prompts in all three languages, ten questions per topic, the 3/4/3 easy/medium/hard split, non-empty prompts and explanations, four distinct options and a valid answer index in each locale, complete Polish interface-key coverage, answer-index alignment after shuffling, language persistence, active-quiz progress preservation while switching languages, and Polish question-count forms. They also check Polish diacritics and Turkish/Polish step formatting. The mathematical answers and distractors were reviewed manually for each question; this content review is not a machine proof.
 
 ## Browser checks
 
@@ -43,20 +43,27 @@ Assertions verify 50 unique IDs/prompts, ten questions per topic, the 3/4/3 easy
 | Negative circle radius | Invalid state is announced and metrics cleared | Displayed validation and cleared the area. |
 | Conics | Equations and paths update for ellipse and vertical hyperbola | Both rendered non-empty paths; the vertical hyperbola displayed the correct swapped equation. Setting a = 0 displayed validation and hid the path. |
 | Zero vector | Angle is undefined rather than divided by zero | Displayed “undefined (a zero vector has no direction).” |
-| Quiz bank and filters | 50 questions; ten per topic; 3/4/3 difficulty split | The final quiz test page reported 12 passed, 0 failed for counts, distribution, uniqueness, choice structure, language metadata, explanation splitting, and selection. |
+| Quiz bank and filters | 50 questions; ten per topic; 3/4/3 difficulty split | The current quiz/localization test page reported 17 passed, 0 failed, including all three locale arrays, choice structure, language metadata, explanation formatting, and selection. |
 | Mixed quiz | Includes all 50 questions in randomized order | The setup displayed 50 available; starting it showed Question 1/50. Randomized selection was checked in the quiz test page. |
 | Complete mixed quiz | All selected items can be answered and final score includes all 50 | Answered all 50 in one browser run: 50 unique prompts, 50/50 (100%), five topic rows, zero incorrect-answer items, and one saved completion. |
 | Topic quiz | Selecting one topic with all levels starts ten questions | In Turkish, Coordinates displayed 10 available and started at Question 1/10. |
 | Difficulty filters | Individual topic/difficulty set has the corresponding 3, 4, or 3 questions | Automated quiz checks confirmed each of the 15 topic/difficulty counts; all-topic Easy/Medium/Hard returned 15/20/15. |
-| Answer randomization | English and Turkish option arrays keep the correct answer aligned after shuffling | Quiz tests verified the correct option remains correct in both languages and confirmed answer order changes for a deterministic test sequence. |
-| Quiz answer content | Each question has one correct option and an accurate explanation in both languages | Reviewed all 50 question stems, all answer choices, answer indexes, explanations, and Turkish translations. Each had exactly one correct answer by manual mathematical review. |
+| Answer randomization | All three option arrays keep the correct answer aligned after shuffling | Quiz tests verified the correct option remains aligned in English, Polish, and Turkish, and confirmed answer order changes for a deterministic test sequence. |
+| Quiz answer content | Each question has one correct option and an accurate explanation in all three languages | Reviewed all 50 Polish prompts, choices, answer indexes, formulas, and explanations against the existing question bank. Numeric/formula answers and answer indexes were preserved; each had exactly one correct choice by manual mathematical review. |
 | Quiz feedback and incorrect retry | Show solution steps; final score/percentage and missed answers; retry only missed items | Completed the 10-question Coordinate quiz: 9/10 (90%), one incorrect-answer review item, and a retry quiz that finished at 1/1 (100%). |
 | Quiz progress and saved history | Show current question number and preserve progress tracking | UI displayed Question 1/10 and Question 1/50. Existing storage keys and progress aggregation were retained. |
-| Language/theme | English default; Turkish and light theme are usable | Turkish interface changed, filtered quiz button localized, and theme toggle changed the theme. |
-| Translation and document language | UI is translated and document language matches the selected language | All 166 localized text nodes changed between English and Turkish; `<html lang>` updated to `en`/`tr`. |
+| Language/theme | English default; Polish, Turkish, and light theme are usable | Language selector displayed English, Polski, Türkçe; theme controls remained available. |
+| Translation and document language | Interface, document metadata, accessible labels, and language setting follow the selection | Polish coverage reported no missing interface strings; `<html lang>`, page title, description, and tested aria labels updated. Selection remained Polish after reload. |
+| Polish quiz language switching | Current question, score, selected answer, and feedback survive a language change | Automated quiz check switched an answered topic question to Polish and verified the same question progress and score with translated answer feedback retained. |
+| Polish characters and notation | Required Polish characters render, decimals use commas, and coordinate pairs remain unambiguous | The test page found ą, ć, ę, ł, ń, ó, ś, ź, ż in rendered interface/question content. A live coordinate midpoint rendered as `(0,50; 3)` and calculation values used decimal commas. |
+| Polish responsive layout | Longer Polish text does not cause horizontal overflow | At 320, 375, 768, 1024, and 1440 CSS-pixel viewport widths, document scroll width equalled client width. |
 | Turkish step explanations | Roman-numeral ordinal punctuation does not split a sentence | “II. bölge” remained within one step; separate sentences were still numbered as separate steps. |
 | Mobile layout/menu | No horizontal overflow and menu opens/closes | At 320, 375, 768, 1024, and 1440 CSS-pixel viewport widths, document scroll width equalled client width. The mobile menu expanded and collapsed after selecting a section. |
 | Browser errors | No runtime errors during the observed load and interaction sequence | Final local browser run recorded zero page errors. This was a targeted check, not exhaustive error monitoring. |
+
+## Polish language verification
+
+The current local browser run reported **24 passed, 0 failed** on `tests/math-tests.html` and **17 passed, 0 failed** on `tests/quiz-tests.html`. The quiz checks cover every Polish interface key and all 50 prompts, options, and explanations. The integrated-browser UI check also exercised Polish-rendered results in all five modules, verified localStorage persistence across reload, and confirmed no observed page errors. The English default was retained when there is no saved language choice.
 
 ## Post-release live deployment verification
 

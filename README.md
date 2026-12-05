@@ -20,7 +20,7 @@ After using the lab, students should be able to:
 - Five connected lessons with plain-language theory, formulas, worked examples, calculation steps, and reset controls.
 - Interactive coordinate-plane points, with mouse/touch pointer handling, keyboard arrow movement, optional snapping, zoom, pan, and reset view.
 - Adjustable line, circle, conic, and vector parameters with live calculations and SVG visualizations.
-- English and Turkish interface text; English is the default. Dark and light themes are available.
+- English, Polish, and Turkish interface text; English is the default, and the selected language is saved locally. Dark and light themes are available.
 - A 50-question bank (ten per topic), randomized mixed or topic-specific quizzes, balanced easy/medium/hard levels, shuffled answer choices, step-by-step feedback, final and topic scores, incorrect-answer review/retry, and local progress storage.
 - Responsive layout, labelled inputs, keyboard focus styles, live announcements, and reduced-motion support.
 - No framework, package installation, backend, account, or paid API.
@@ -94,13 +94,14 @@ The project uses relative asset paths and is compatible with GitHub Pages publis
 - The new sidebar and lesson layout separates explanations, formulas, controls, and graph output while keeping one consistent visual system.
 - CSS custom properties support both themes; system font fallbacks keep the interface usable if optional web fonts are unavailable.
 - SVG plots use matching horizontal and vertical units where geometry is represented, avoiding distorted circles and curves.
+- Polish uses decimal commas and semicolons to separate coordinates when decimal commas could otherwise be ambiguous.
 - Pure calculation helpers live in `math.js`; `script.js` handles input, rendering, translations, and quiz state.
 - Quiz history and settings are stored only in the current browser with `localStorage`; no account or external database is used.
 - Input bounds keep calculations finite and the interactive coordinate view responsive. Invalid and empty inputs clear affected calculations instead of showing stale results.
 
 ## Verification
 
-The standalone math page reported **24 passed, 0 failed**; the quiz-bank checks reported **12 passed, 0 failed** in the integrated browser. The final local browser audit checked the five interactive modules, navigation, both language settings, invalid and special mathematical inputs, topic quiz retry, and a 50-question mixed quiz. Detailed outcomes and remaining limits are in [`TESTING.md`](TESTING.md). These local results are separate from GitHub Pages deployment verification.
+The standalone math page reported **24 passed, 0 failed**; the expanded quiz/localization checks reported **17 passed, 0 failed** in the integrated browser. The Polish pass checked translation-key coverage, all 50 question records and choices, Polish character rendering, persisted language selection, and language changes during an answered quiz. Responsive widths from 320 to 1440 CSS pixels had no horizontal overflow. Detailed outcomes and remaining limits are in [`TESTING.md`](TESTING.md). These local results are separate from GitHub Pages deployment verification.
 
 ## Known limitations and review needed
 
@@ -108,6 +109,7 @@ The standalone math page reported **24 passed, 0 failed**; the quiz-bank checks 
 - Pan, zoom buttons, wheel zoom, and reset view were exercised with mouse input; physical touchscreen behavior was not tested.
 - Large circles or conics can be clipped by the fixed graph window; this is intentional and the controls communicate the visible range.
 - Browser storage can be disabled or cleared by the user; progress then cannot persist.
+- The Polish translations were AI-generated and should be reviewed by a Polish-speaking student or instructor before academic submission.
 - Touch input on a physical phone/tablet, assistive-technology use, and full keyboard-only traversal remain unverified. Review the site, references, and course requirements before submitting the university assignment.
 
 ## References

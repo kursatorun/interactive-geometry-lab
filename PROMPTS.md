@@ -107,6 +107,33 @@ This file records the user prompts that guided this work. The quoted text is cop
 
 The user requirements also directed the work to test actual edge cases, preserve the design, document the real results, and report remaining issues. Browser checks exposed two clarity defects, which were corrected: the vertical-line calculation steps now state that slope is undefined, and the quiz button now reflects the number of questions available under the selected filters.
 
+## 7. Polish language support prompt
+
+> Add full Polish (Polski) language support to the existing Interactive Geometry Lab website.
+>
+> Requirements:
+> - Support English, Polish, and Turkish.
+> - Keep English as the default language.
+> - Add Polski to the existing language selector.
+> - Translate all navigation elements, buttons, headings, instructions, and interface messages.
+> - Translate all five mathematical learning modules.
+> - Translate all 50 quiz questions, answer choices, feedback messages, and step-by-step solutions.
+> - Use accurate Polish mathematical terminology suitable for university students.
+> - Preserve mathematical formulas, calculations, and correct answers.
+> - Save the selected language using localStorage.
+> - Allow language switching without losing quiz progress.
+> - Ensure Polish characters display correctly: ą, ć, ę, ł, ń, ó, ś, ź, ż.
+> - Check responsive layouts for longer Polish text.
+> - Preserve all existing functionality and design.
+> - Verify translation completeness and run all existing mathematical and quiz tests.
+> - Update README.md, PROMPTS.md, DEVELOPMENT_LOG.md, and TESTING.md.
+>
+> If all available tests pass, commit the changes with the message "Release v2.1 - Polish language support" and push to GitHub.
+>
+> Verify the GitHub Pages deployment and report actual test results and remaining limitations.
+>
+> Do not modify unrelated features or fabricate test results.
+
 ## Authorship and review
 
 The implementation and these documentation drafts were AI-generated from the user prompts above. The student should review the code, mathematics, sources, translations, and assignment requirements, and perform any required personal, device, or instructor-led checks before submission. This file does not claim independent student contributions.

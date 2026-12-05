@@ -61,9 +61,18 @@ This log records development stages, not commit history. Git history and the Git
 - Re-ran the deployed browser test pages: math tests reported 24 passed and 0 failed; quiz tests reported 12 passed and 0 failed. A live Coordinates quiz started at Question 1 of 10 and displayed answer feedback.
 - Recorded deployment results in `TESTING.md`. Physical touchscreen, full keyboard-only traversal, and assistive-technology checks remain outstanding.
 
+## Stage 9 — Polish language support
+
+- Added Polish to the language selector while keeping English as the default and retaining the selected language in the existing local settings.
+- Translated the interface, five learning modules, accessible labels, dynamic messages, and all 50 quiz prompts, choices, and explanations. Added locale-aware Polish decimal formatting and coordinate separators.
+- Kept quiz index, score, selected answer, and feedback when changing languages; added browser tests for this behavior and complete locale coverage.
+- Local browser checks reported 24 math tests and 17 quiz/localization tests passed with no failures. Responsive checks at 320, 375, 768, 1024, and 1440 CSS pixels found no horizontal overflow.
+- Updated the README, prompt record, and test documentation. GitHub Pages deployment verification remains to be completed after release.
+
 ## Decisions and outstanding review
 
 - No framework, package manager, backend, paid API, build step, or publishing change was needed.
 - The graph remains bounded to a visible coordinate window; objects outside it can be clipped.
 - Physical touchscreen behavior, full keyboard-only traversal, and assistive-technology use still need review.
 - The student should check the generated work and documentation against the course rubric and make any personal contributions or corrections required by the instructor.
+- The AI-generated Polish translations still need review by a Polish-speaking student or instructor.
