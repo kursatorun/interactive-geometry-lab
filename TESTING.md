@@ -19,7 +19,7 @@ Opened `tests/quiz-tests.html`, which loads the app in a local iframe and checks
 
 | Result | Actual |
 |---|---|
-| Passed | 16 |
+| Passed | 17 |
 | Failed | 0 |
 
 The preceding v2.0 audit reported 12 passing checks. After adding Polish, the current quiz/localization page reported **17 passed, 0 failed**. Assertions verify 50 unique IDs and prompts in all three languages, ten questions per topic, the 3/4/3 easy/medium/hard split, non-empty prompts and explanations, four distinct options and a valid answer index in each locale, complete Polish interface-key coverage, answer-index alignment after shuffling, language persistence, active-quiz progress preservation while switching languages, and Polish question-count forms. They also check Polish diacritics and Turkish/Polish step formatting. The mathematical answers and distractors were reviewed manually for each question; this content review is not a machine proof.
@@ -79,6 +79,16 @@ After the follow-up GitHub Pages deployment:
 | Deployed math test page | 24 passed; 0 failed. |
 | Deployed quiz test page | 12 passed; 0 failed. |
 | Live topic quiz | Coordinates started at Question 1 of 10 with four answer choices; answering displayed explanatory feedback and enabled the next-question control. |
+
+## v2.1 Polish release deployment verification
+
+| Check | Actual |
+|---|---|
+| Deployment | GitHub Pages workflow run [47585260320](https://github.com/kursatorun/interactive-geometry-lab/actions/runs/47585260320) for commit `4b60183` completed successfully. |
+| Live page and assets | The published page returned HTTP 200 and referenced the versioned `styles.css`, `math.js`, and `script.js` assets at `v2.1.0`; the selector contained English, Polski, and Türkçe. |
+| Live runtime | The page loaded in English with 50 questions available and no observed page errors after reload. |
+| Live Polish quiz | A Coordinates quiz started at Question 1 of 10. Switching language during the active question retained Question 1 of 10 and rendered both the count and prompt in Polish. The browser's original local storage was restored after this check. |
+| Test scope | The 24 math and 17 quiz/localization assertions were run locally before release. The v2.1 post-deployment check was a targeted live-page smoke test; the full assertion pages were not rerun against the deployed site. |
 
 ## Resets exercised
 

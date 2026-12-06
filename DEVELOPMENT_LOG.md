@@ -67,7 +67,9 @@ This log records development stages, not commit history. Git history and the Git
 - Translated the interface, five learning modules, accessible labels, dynamic messages, and all 50 quiz prompts, choices, and explanations. Added locale-aware Polish decimal formatting and coordinate separators.
 - Kept quiz index, score, selected answer, and feedback when changing languages; added browser tests for this behavior and complete locale coverage.
 - Local browser checks reported 24 math tests and 17 quiz/localization tests passed with no failures. Responsive checks at 320, 375, 768, 1024, and 1440 CSS pixels found no horizontal overflow.
-- Updated the README, prompt record, and test documentation. GitHub Pages deployment verification remains to be completed after release.
+- Updated the README, prompt record, and test documentation. Committed the release as `4b60183` (`Release v2.1 - Polish language support`) and pushed it to `main`.
+- Verified the Pages workflow completed successfully. The live page returned HTTP 200 with v2.1.0 assets, English default, and all three language choices. A live Coordinates quiz started at Question 1 of 10; switching it to Polish retained the current question and showed the Polish question count and prompt. A reload smoke check observed 50 available quiz questions and no page errors.
+- Recorded the deployment checks in `TESTING.md`. The complete 24 math and 17 quiz/localization assertion pages were run locally before the release; the post-deployment check was a targeted smoke test, not a rerun of both full assertion pages.
 
 ## Decisions and outstanding review
 

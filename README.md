@@ -101,7 +101,7 @@ The project uses relative asset paths and is compatible with GitHub Pages publis
 
 ## Verification
 
-The standalone math page reported **24 passed, 0 failed**; the expanded quiz/localization checks reported **17 passed, 0 failed** in the integrated browser. The Polish pass checked translation-key coverage, all 50 question records and choices, Polish character rendering, persisted language selection, and language changes during an answered quiz. Responsive widths from 320 to 1440 CSS pixels had no horizontal overflow. Detailed outcomes and remaining limits are in [`TESTING.md`](TESTING.md). These local results are separate from GitHub Pages deployment verification.
+The standalone math page reported **24 passed, 0 failed**; the expanded quiz/localization checks reported **17 passed, 0 failed** in the integrated browser. The Polish pass checked translation-key coverage, all 50 question records and choices, Polish character rendering, persisted language selection, and language changes during an answered quiz. Responsive widths from 320 to 1440 CSS pixels had no horizontal overflow. The v2.1 GitHub Pages workflow completed successfully; a targeted live check confirmed the published assets, 50-question bank, and language switching during an active topic quiz. Detailed outcomes and remaining limits are in [`TESTING.md`](TESTING.md).
 
 ## Known limitations and review needed
 
