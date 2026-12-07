@@ -103,7 +103,7 @@ The project uses relative asset paths and is compatible with GitHub Pages publis
 
 ## Verification
 
-The standalone math page reported **24 passed, 0 failed**; the quiz, localization, and slider checks reported **24 passed, 0 failed** in the integrated browser. The current checks include every slider's accessible label and readout, live coordinate/line/circle/conic/vector calculations, reset behavior, and translated animation controls. Responsive widths from 320 to 1440 CSS pixels had no horizontal overflow, reduced-motion mode disabled hero animation, and the observed browser error list was empty. These local results are recorded separately from deployment verification in [`TESTING.md`](TESTING.md).
+The standalone math page reported **24 passed, 0 failed**; the quiz, localization, and slider checks reported **24 passed, 0 failed** in the integrated browser. The current checks include every slider's accessible label and readout, live coordinate/line/circle/conic/vector calculations, reset behavior, and translated animation controls. Responsive widths from 320 to 1440 CSS pixels had no horizontal overflow, reduced-motion mode disabled hero animation, and the observed browser error list was empty. GitHub Pages deployed commit `c950141` successfully; the live math and quiz test pages each reported 24 passed and 0 failed. Detailed local and deployed outcomes are in [`TESTING.md`](TESTING.md).
 
 ## Known limitations and review needed
 

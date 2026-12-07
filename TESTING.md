@@ -111,6 +111,18 @@ After the follow-up GitHub Pages deployment:
 | Live Polish quiz | A Coordinates quiz started at Question 1 of 10. Switching language during the active question retained Question 1 of 10 and rendered both the count and prompt in Polish. The browser's original local storage was restored after this check. |
 | Test scope | The 24 math and 17 quiz/localization assertions were run locally before release. The v2.1 post-deployment check was a targeted live-page smoke test; the full assertion pages were not rerun against the deployed site. |
 
+## v2.2 slider and hero deployment verification
+
+| Check | Actual |
+|---|---|
+| Deployment | GitHub Pages workflow run [47854903764](https://github.com/kursatorun/interactive-geometry-lab/actions/runs/47854903764) for commit `c950141` completed successfully. |
+| Live page and assets | The published site returned HTTP 200 and loaded `styles.css?v=2.2.0` and `script.js?v=2.2.0`; the language selector offered English, Polski, and Türkçe. |
+| Live application | The page rendered 24 range sliders and reported a 50-question bank; no page or console errors were observed during the live interaction check. |
+| Live slider | Setting the coordinate x₁ slider to −2 updated the readout to −2 and the distance to 7.21; the original value was restored after the check. |
+| Live localization | Switching among English, Polish, and Turkish updated the document language and the banner control text. |
+| Deployed math test page | 24 passed; 0 failed. |
+| Deployed quiz/localization test page | 24 passed; 0 failed. |
+
 ## Resets exercised
 
 Coordinate values, line parameters, circle values, conic type/parameters, vector values, coordinate view, and quiz setup were reset during interaction checks. The module controls returned to their initial values and the default coordinate view.

@@ -80,7 +80,9 @@ This log records development stages, not commit history. Git history and the Git
 - The first responsive check exposed horizontal overflow from the new absolute-positioned hero art. Clipped it to the hero row; rechecked widths 320, 375, 768, 1024, and 1440 CSS pixels with no horizontal overflow.
 - Expanded translation coverage checks to English, Polish, and Turkish; this caught and fixed an existing missing Turkish application-error string.
 - Added slider and hero assertions to the existing quiz/localization test page. Final local run: math tests **24 passed, 0 failed**; quiz, localization, and UI tests **24 passed, 0 failed**. Browser checks also exercised keyboard slider changes, translated values and controls in English/Polish/Turkish, reduced-motion behavior, and observed no console/page errors.
-- Deployment status is pending until the changes are committed and pushed; GitHub Pages must then be checked before reporting release success.
+- Committed the implementation as `c950141` (`Upgrade sliders and animated geometry hero`) and pushed it to `main`.
+- Verified the GitHub Pages workflow succeeded. The live page loaded v2.2.0 CSS/script assets, rendered all 24 sliders and the 50-question bank, and had no observed page/console errors. Live slider calculations and language changes were exercised.
+- Ran the deployed math and quiz/localization assertion pages: **24 passed, 0 failed** each. Added those results to `TESTING.md`.
 
 ## Decisions and outstanding review
 
