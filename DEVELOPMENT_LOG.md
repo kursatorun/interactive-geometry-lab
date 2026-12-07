@@ -71,10 +71,22 @@ This log records development stages, not commit history. Git history and the Git
 - Verified the Pages workflow completed successfully. The live page returned HTTP 200 with v2.1.0 assets, English default, and all three language choices. A live Coordinates quiz started at Question 1 of 10; switching it to Polish retained the current question and showed the Polish question count and prompt. A reload smoke check observed 50 available quiz questions and no page errors.
 - Recorded the deployment checks in `TESTING.md`. The complete 24 math and 17 quiz/localization assertion pages were run locally before the release; the post-deployment check was a targeted smoke test, not a rerun of both full assertion pages.
 
+## Stage 10 — Professor feedback: controls and animated hero
+
+- Inspected the existing page, styles, scripts, test pages, and documentation before editing; preserved all five lessons, graph logic, quiz content, language selection, and progress storage.
+- Progressive enhancement converts all 24 bounded geometry number controls into native range sliders, retaining the existing IDs, limits, and event handlers. Added adjacent live value outputs and localized accessible value text. Ellipse and hyperbola `a` sliders use a positive semi-axis range; conic `b` now uses a 0.1 step.
+- Added a mathematical SVG hero with a plotted curve, vector path, breathing coordinate grid, rotating wireframe, orbital geometry, and subtle particles. Added translated pause/resume controls, reduced-motion handling, title entrance animation, and tested pointer parallax on fine-pointer devices.
+- Refined the dark palette with blue/cyan/purple accents, glass-like panels, slider/focus styling, and restrained hover transitions. Cache-busted the CSS and app script as v2.2.0.
+- The first responsive check exposed horizontal overflow from the new absolute-positioned hero art. Clipped it to the hero row; rechecked widths 320, 375, 768, 1024, and 1440 CSS pixels with no horizontal overflow.
+- Expanded translation coverage checks to English, Polish, and Turkish; this caught and fixed an existing missing Turkish application-error string.
+- Added slider and hero assertions to the existing quiz/localization test page. Final local run: math tests **24 passed, 0 failed**; quiz, localization, and UI tests **24 passed, 0 failed**. Browser checks also exercised keyboard slider changes, translated values and controls in English/Polish/Turkish, reduced-motion behavior, and observed no console/page errors.
+- Deployment status is pending until the changes are committed and pushed; GitHub Pages must then be checked before reporting release success.
+
 ## Decisions and outstanding review
 
 - No framework, package manager, backend, paid API, build step, or publishing change was needed.
 - The graph remains bounded to a visible coordinate window; objects outside it can be clipped.
 - Physical touchscreen behavior, full keyboard-only traversal, and assistive-technology use still need review.
+- Slider behavior was exercised with browser and keyboard input at emulated viewport sizes; physical touch interaction and additional browser engines remain unverified.
 - The student should check the generated work and documentation against the course rubric and make any personal contributions or corrections required by the instructor.
 - The AI-generated Polish translations still need review by a Polish-speaking student or instructor.

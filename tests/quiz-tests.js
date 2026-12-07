@@ -83,13 +83,148 @@
       equal(api.formatExplanation(explanation, "tr"), `Adım 1: ${explanation}`);
       equal(api.formatExplanation("İlk adım tamamlandı. İkinci adım tamamlandı.", "tr"), "Adım 1: İlk adım tamamlandı. Adım 2: İkinci adım tamamlandı.");
     });
-    test("Polish localization covers every interface string", () => {
-      const coverage = api.translationCoverage("pl");
-      equal(coverage.translated, coverage.total);
-      equal(coverage.missing.length, 0);
+    test("every locale covers all interface strings", () => {
+      ["en", "pl", "tr"].forEach((locale) => {
+        const coverage = api.translationCoverage(locale);
+        equal(coverage.translated, coverage.total);
+        equal(coverage.missing.length, 0);
+      });
     });
     test("Polish explanation formatting recognizes accented sentence starts", () => {
       equal(api.formatExplanation("Punkt leży w ćwiartce. Współrzędna x jest ujemna.", "pl"), "Krok 1: Punkt leży w ćwiartce. Krok 2: Współrzędna x jest ujemna.");
+    });
+    test("geometry parameters are accessible range sliders with live readouts", () => {
+      const appDocument = readyEvent.currentTarget.contentWindow.document;
+      const sliders = Array.from(appDocument.querySelectorAll('#main-content input[type="range"]'));
+      equal(sliders.length, 24);
+      sliders.forEach((slider) => {
+        if (!slider.labels.length) throw new Error(`${slider.id} has no accessible label`);
+        if (!slider.parentElement.querySelector("output")) throw new Error(`${slider.id} has no visible value`);
+        if (![slider.min, slider.max, slider.step].every((value) => Number.isFinite(Number(value)))) {
+          throw new Error(`${slider.id} has an invalid range`);
+        }
+      });
+    });
+    test("moving a coordinate slider updates its value and distance immediately", () => {
+      const appWindow = readyEvent.currentTarget.contentWindow;
+      const appDocument = appWindow.document;
+      const slider = appDocument.querySelector("#coord-ax");
+      const originalValue = slider.value;
+      try {
+        slider.value = "-2";
+        slider.dispatchEvent(new appWindow.Event("input", { bubbles: true }));
+        equal(slider.parentElement.querySelector("output").value, "-2");
+        const distance = Number(appDocument.querySelector("#coordinate-distance").textContent.replace(",", "."));
+        if (Math.abs(distance - Math.sqrt(52)) > 0.01) throw new Error(`expected √52 distance, received ${distance}`);
+        appDocument.querySelector("#reset-coordinates").click();
+        equal(slider.value, "-3");
+        equal(slider.parentElement.querySelector("output").value, "-3");
+      } finally {
+        slider.value = originalValue;
+        slider.dispatchEvent(new appWindow.Event("input", { bubbles: true }));
+      }
+    });
+    test("line slope slider updates the equation immediately", () => {
+      const appWindow = readyEvent.currentTarget.contentWindow;
+      const appDocument = appWindow.document;
+      const slider = appDocument.querySelector("#line-slope");
+      const originalValue = slider.value;
+      try {
+        slider.value = "2";
+        slider.dispatchEvent(new appWindow.Event("input", { bubbles: true }));
+        equal(appDocument.querySelector("#line-two-equation").textContent, "y = 2x + 1");
+      } finally {
+        slider.value = originalValue;
+        slider.dispatchEvent(new appWindow.Event("input", { bubbles: true }));
+      }
+    });
+    test("circle radius slider supports a zero-radius point circle", () => {
+      const appWindow = readyEvent.currentTarget.contentWindow;
+      const appDocument = appWindow.document;
+      const slider = appDocument.querySelector("#circle-r");
+      const originalValue = slider.value;
+      try {
+        slider.value = "0";
+        slider.dispatchEvent(new appWindow.Event("input", { bubbles: true }));
+        equal(appDocument.querySelector("#circle-area").textContent, "0");
+        equal(appDocument.querySelector("#circle-plot").getAttribute("r"), "0");
+        equal(slider.parentElement.querySelector("output").value, "0");
+      } finally {
+        slider.value = originalValue;
+        slider.dispatchEvent(new appWindow.Event("input", { bubbles: true }));
+      }
+    });
+    test("vector component slider updates dot product and resultant", () => {
+      const appWindow = readyEvent.currentTarget.contentWindow;
+      const appDocument = appWindow.document;
+      const slider = appDocument.querySelector("#vector-ax");
+      const originalValue = slider.value;
+      try {
+        slider.value = "5";
+        slider.dispatchEvent(new appWindow.Event("input", { bubbles: true }));
+        equal(appDocument.querySelector("#vector-dot").textContent, "13");
+        if (!appDocument.querySelector("#vector-resultant").textContent.includes("6")) {
+          throw new Error("resultant vector did not update after its component changed");
+        }
+      } finally {
+        slider.value = originalValue;
+        slider.dispatchEvent(new appWindow.Event("input", { bubbles: true }));
+      }
+    });
+    test("conic sliders keep ellipse parameters positive and update the equation", () => {
+      const appWindow = readyEvent.currentTarget.contentWindow;
+      const appDocument = appWindow.document;
+      const type = appDocument.querySelector("#conic-type");
+      const a = appDocument.querySelector("#conic-a");
+      const originalType = type.value;
+      const originalA = a.value;
+      try {
+        a.value = "-2";
+        a.dispatchEvent(new appWindow.Event("input", { bubbles: true }));
+        if (!appDocument.querySelector("#conic-equation").textContent.includes("2")) {
+          throw new Error("parabola equation did not respond to its slider");
+        }
+        type.value = "ellipse";
+        type.dispatchEvent(new appWindow.Event("input", { bubbles: true }));
+        equal(a.value, "0.5");
+        equal(a.min, "0.5");
+        const equation = appDocument.querySelector("#conic-equation").textContent;
+        if (!equation.includes("0.25") && !equation.includes("0,25")) {
+          throw new Error("ellipse equation did not use the updated positive semi-axis");
+        }
+      } finally {
+        type.value = originalType;
+        a.value = originalA;
+        type.dispatchEvent(new appWindow.Event("input", { bubbles: true }));
+      }
+    });
+    test("banner animation control pauses, resumes, and translates in every locale", () => {
+      const appWindow = readyEvent.currentTarget.contentWindow;
+      const appDocument = appWindow.document;
+      const selector = appDocument.querySelector("#language-select");
+      const button = appDocument.querySelector("#hero-motion-toggle");
+      const slider = appDocument.querySelector("#coord-ax");
+      const originalLanguage = selector.value;
+      const valueLabels = { en: "Current value:", pl: "Bieżąca wartość:", tr: "Geçerli değer:" };
+      try {
+        [["en", "Pause animation", "Play animation"], ["pl", "Wstrzymaj animację", "Odtwórz animację"], ["tr", "Animasyonu duraklat", "Animasyonu oynat"]]
+          .forEach(([language, pauseText, playText]) => {
+            selector.value = language;
+            selector.dispatchEvent(new appWindow.Event("change", { bubbles: true }));
+            equal(button.querySelector("[data-i18n]").textContent, pauseText);
+            if (!slider.getAttribute("aria-valuetext").startsWith(valueLabels[language])) {
+              throw new Error(`slider value is not translated for ${language}`);
+            }
+            button.click();
+            equal(button.getAttribute("aria-pressed"), "true");
+            equal(button.querySelector("[data-i18n]").textContent, playText);
+            button.click();
+            equal(button.getAttribute("aria-pressed"), "false");
+          });
+      } finally {
+        selector.value = originalLanguage;
+        selector.dispatchEvent(new appWindow.Event("change", { bubbles: true }));
+      }
     });
     test("Polish interface and question bank render all required characters", () => {
       const appWindow = readyEvent.currentTarget.contentWindow;

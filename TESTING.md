@@ -19,10 +19,10 @@ Opened `tests/quiz-tests.html`, which loads the app in a local iframe and checks
 
 | Result | Actual |
 |---|---|
-| Passed | 17 |
+| Passed | 24 |
 | Failed | 0 |
 
-The preceding v2.0 audit reported 12 passing checks. After adding Polish, the current quiz/localization page reported **17 passed, 0 failed**. Assertions verify 50 unique IDs and prompts in all three languages, ten questions per topic, the 3/4/3 easy/medium/hard split, non-empty prompts and explanations, four distinct options and a valid answer index in each locale, complete Polish interface-key coverage, answer-index alignment after shuffling, language persistence, active-quiz progress preservation while switching languages, and Polish question-count forms. They also check Polish diacritics and Turkish/Polish step formatting. The mathematical answers and distractors were reviewed manually for each question; this content review is not a machine proof.
+The preceding v2.0 audit reported 12 passing checks and the v2.1 localization pass reported 17. The current quiz/localization and interaction page reports **24 passed, 0 failed**. Assertions verify 50 unique IDs and prompts in all three languages, ten questions per topic, the 3/4/3 easy/medium/hard split, non-empty prompts and explanations, four distinct options and a valid answer index in each locale, complete interface-key coverage in all locales, answer-index alignment after shuffling, language persistence, active-quiz progress preservation while switching languages, and Polish question-count forms. New assertions cover all 24 slider labels/ranges/readouts, live coordinate, line, circle, conic, and vector updates, reset readout synchronization, and translated hero pause/resume behavior. They also check Polish diacritics and Turkish/Polish step formatting. The mathematical answers and distractors were reviewed manually for each question; this content review is not a machine proof.
 
 ## Browser checks
 
@@ -43,7 +43,7 @@ The preceding v2.0 audit reported 12 passing checks. After adding Polish, the cu
 | Negative circle radius | Invalid state is announced and metrics cleared | Displayed validation and cleared the area. |
 | Conics | Equations and paths update for ellipse and vertical hyperbola | Both rendered non-empty paths; the vertical hyperbola displayed the correct swapped equation. Setting a = 0 displayed validation and hid the path. |
 | Zero vector | Angle is undefined rather than divided by zero | Displayed “undefined (a zero vector has no direction).” |
-| Quiz bank and filters | 50 questions; ten per topic; 3/4/3 difficulty split | The current quiz/localization test page reported 17 passed, 0 failed, including all three locale arrays, choice structure, language metadata, explanation formatting, and selection. |
+| Quiz bank and filters | 50 questions; ten per topic; 3/4/3 difficulty split | The current quiz/localization test page reported 24 passed, 0 failed, including all three locale arrays, choice structure, language metadata, explanation formatting, and selection. |
 | Mixed quiz | Includes all 50 questions in randomized order | The setup displayed 50 available; starting it showed Question 1/50. Randomized selection was checked in the quiz test page. |
 | Complete mixed quiz | All selected items can be answered and final score includes all 50 | Answered all 50 in one browser run: 50 unique prompts, 50/50 (100%), five topic rows, zero incorrect-answer items, and one saved completion. |
 | Topic quiz | Selecting one topic with all levels starts ten questions | In Turkish, Coordinates displayed 10 available and started at Question 1/10. |
@@ -61,9 +61,30 @@ The preceding v2.0 audit reported 12 passing checks. After adding Polish, the cu
 | Mobile layout/menu | No horizontal overflow and menu opens/closes | At 320, 375, 768, 1024, and 1440 CSS-pixel viewport widths, document scroll width equalled client width. The mobile menu expanded and collapsed after selecting a section. |
 | Browser errors | No runtime errors during the observed load and interaction sequence | Final local browser run recorded zero page errors. This was a targeted check, not exhaustive error monitoring. |
 
+## Current slider and hero upgrade verification
+
+The current local run reported **24 passed, 0 failed** on `tests/math-tests.html` and **24 passed, 0 failed** on `tests/quiz-tests.html`.
+
+| Check | Expected | Actual |
+|---|---|---|
+| Range controls | Every bounded numeric geometry parameter is a labeled slider with limits, step, and an adjacent current value | All 24 parameter controls were ranges, each had a label, finite min/max/step, a visible readout, and localized `aria-valuetext`. |
+| Coordinate slider | Changing x₁ recalculates distance and the value display immediately | Changed x₁ from −3 to −2; distance recalculated to √52 (7.21) and the displayed value changed to −2. Reset restored x₁ and its readout to −3. |
+| Line slider | Slope updates equation and line relationship | Setting line 2 slope to 2 displayed `y = 2x + 1`. |
+| Circle slider | Radius zero remains mathematically valid and visualized | Setting r = 0 displayed area 0, circle radius 0 in the SVG, and a readout of 0. |
+| Conic slider | Parabola permits negative a; ellipse and hyperbola constrain a to a positive semi-axis | a = −2 updated the parabola equation; switching to an ellipse changed a to its positive minimum 0.5 and displayed a² = 0.25. |
+| Vector slider | Changing a component updates products and result vector | Setting Aₓ to 5 updated the dot product to 13 and the resultant to (6, 6). |
+| Keyboard slider control | Arrow keys adjust the focused slider by its configured step | ArrowRight changed x₁ by one 0.5 step; calculations and readout changed with it. |
+| Three-language controls | New visible and accessible text is translated | English, Polish, and Turkish each displayed translated animation controls and localized slider value text; document `lang` followed the selection. |
+| Hero controls and motion preference | Pause/resume works; reduced-motion users do not receive animated motion | The button paused/resumed the hero and updated `aria-pressed`. With reduced motion emulated, computed animation names for the hero curve and mini graph were `none`. |
+| Pointer-responsive banner | Fine-pointer movement subtly shifts the artwork and resets when the pointer leaves | Moving across the hero changed its parallax offset; leaving returned both offsets to `0px`. |
+| Responsive layout | No horizontal overflow at representative phone, tablet, and desktop sizes | At 320, 375, 768, 1024, and 1440 CSS-pixel viewport widths, `scrollWidth` equalled `clientWidth`. The initial hero artwork overflow was fixed by clipping it to the hero row. |
+| Browser errors | No runtime or console errors during the observed load and control sequence | No page errors or console error messages were observed in the integrated browser. |
+
+These are local integrated-browser tests. They do not represent physical touchscreen, cross-browser, full screen-reader, or formal contrast testing.
+
 ## Polish language verification
 
-The current local browser run reported **24 passed, 0 failed** on `tests/math-tests.html` and **17 passed, 0 failed** on `tests/quiz-tests.html`. The quiz checks cover every Polish interface key and all 50 prompts, options, and explanations. The integrated-browser UI check also exercised Polish-rendered results in all five modules, verified localStorage persistence across reload, and confirmed no observed page errors. The English default was retained when there is no saved language choice.
+The v2.1 localization run reported **24 passed, 0 failed** on `tests/math-tests.html` and **17 passed, 0 failed** on `tests/quiz-tests.html`; the current quiz suite now reports 24 passing assertions after slider and hero checks were added. The localization checks cover every Polish interface key and all 50 prompts, options, and explanations. The integrated-browser UI check exercised Polish-rendered results in all five modules, verified localStorage persistence across reload, and confirmed no observed page errors. The English default was retained when there is no saved language choice.
 
 ## Post-release live deployment verification
 

@@ -18,11 +18,13 @@ After using the lab, students should be able to:
 ## Features
 
 - Five connected lessons with plain-language theory, formulas, worked examples, calculation steps, and reset controls.
+- An animated mathematical hero with a coordinate grid, curves, vector paths, a rotating wireframe, a subtle pointer-responsive parallax effect, and translated play/pause controls.
 - Interactive coordinate-plane points, with mouse/touch pointer handling, keyboard arrow movement, optional snapping, zoom, pan, and reset view.
+- 24 accessible parameter sliders with live value readouts; changes update the equations, calculations, and SVG plots immediately. Conic controls keep ellipse and hyperbola semi-axes positive.
 - Adjustable line, circle, conic, and vector parameters with live calculations and SVG visualizations.
 - English, Polish, and Turkish interface text; English is the default, and the selected language is saved locally. Dark and light themes are available.
 - A 50-question bank (ten per topic), randomized mixed or topic-specific quizzes, balanced easy/medium/hard levels, shuffled answer choices, step-by-step feedback, final and topic scores, incorrect-answer review/retry, and local progress storage.
-- Responsive layout, labelled inputs, keyboard focus styles, live announcements, and reduced-motion support.
+- Responsive layout, labelled sliders, keyboard controls and focus styles, live announcements, and reduced-motion support. The hero animation can also be paused or resumed.
 - No framework, package installation, backend, account, or paid API.
 
 ## Mathematical models
@@ -101,7 +103,7 @@ The project uses relative asset paths and is compatible with GitHub Pages publis
 
 ## Verification
 
-The standalone math page reported **24 passed, 0 failed**; the expanded quiz/localization checks reported **17 passed, 0 failed** in the integrated browser. The Polish pass checked translation-key coverage, all 50 question records and choices, Polish character rendering, persisted language selection, and language changes during an answered quiz. Responsive widths from 320 to 1440 CSS pixels had no horizontal overflow. The v2.1 GitHub Pages workflow completed successfully; a targeted live check confirmed the published assets, 50-question bank, and language switching during an active topic quiz. Detailed outcomes and remaining limits are in [`TESTING.md`](TESTING.md).
+The standalone math page reported **24 passed, 0 failed**; the quiz, localization, and slider checks reported **24 passed, 0 failed** in the integrated browser. The current checks include every slider's accessible label and readout, live coordinate/line/circle/conic/vector calculations, reset behavior, and translated animation controls. Responsive widths from 320 to 1440 CSS pixels had no horizontal overflow, reduced-motion mode disabled hero animation, and the observed browser error list was empty. These local results are recorded separately from deployment verification in [`TESTING.md`](TESTING.md).
 
 ## Known limitations and review needed
 

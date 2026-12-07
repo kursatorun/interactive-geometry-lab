@@ -47,7 +47,10 @@
     vectorGraphAria: "Vector diagram on a coordinate plane",
     quizHint: "Choose an answer to see the reasoning.",
     seeResults: "See results",
-    pointKeyboardHint: "Use arrow keys to move."
+    pointKeyboardHint: "Use arrow keys to move.",
+    pauseMotion: "Pause animation",
+    playMotion: "Play animation",
+    sliderValue: "Current value: {value}"
   });
   Object.assign(text.tr, {
     pageTitle: "Geometry Lab — Etkileşimli analitik geometri",
@@ -60,7 +63,11 @@
     vectorGraphAria: "Koordinat düzleminde vektör diyagramı",
     quizHint: "Açıklamayı görmek için bir yanıt seçin.",
     seeResults: "Sonuçları gör",
-    pointKeyboardHint: "Ok tuşlarıyla hareket ettirin."
+    pointKeyboardHint: "Ok tuşlarıyla hareket ettirin.",
+    pageError: "Matematik modülü yüklenemediği için geometri hesaplamaları başlatılamadı.",
+    pauseMotion: "Animasyonu duraklat",
+    playMotion: "Animasyonu oynat",
+    sliderValue: "Geçerli değer: {value}"
   });
 
   text.pl = {
@@ -284,7 +291,10 @@
     vectorGraphAria: "Wektory w układzie współrzędnych",
     quizHint: "Wybierz odpowiedź, aby zobaczyć wyjaśnienie.",
     seeResults: "Zobacz wyniki",
-    pointKeyboardHint: "Użyj klawiszy strzałek, aby przesunąć punkt."
+    pointKeyboardHint: "Użyj klawiszy strzałek, aby przesunąć punkt.",
+    pauseMotion: "Wstrzymaj animację",
+    playMotion: "Odtwórz animację",
+    sliderValue: "Bieżąca wartość: {value}"
   };
 
   const polishQuizTranslations = {
@@ -459,6 +469,41 @@
     return language === "en" ? formatted : formatted.replace(".", ",");
   }
 
+  function rangeValueText(input) {
+    const decimalPlaces = (input.step.split(".")[1] || "").length;
+    return Number(input.value).toLocaleString(
+      language === "pl" ? "pl-PL" : language === "tr" ? "tr-TR" : "en",
+      { maximumFractionDigits: Math.min(decimalPlaces, 4) }
+    );
+  }
+
+  function updateRangeReadout(input) {
+    const output = input.parentElement.querySelector("output");
+    if (!output) return;
+    const value = rangeValueText(input);
+    output.value = value;
+    output.textContent = value;
+    input.setAttribute("aria-valuetext", tr("sliderValue", { value }));
+  }
+
+  function updateRangeReadouts() {
+    $$('input[type="range"]').forEach(updateRangeReadout);
+  }
+
+  function initializeRangeControls() {
+    $$('#main-content input[type="number"]').forEach((input) => {
+      input.type = "range";
+      const wrapper = document.createElement("span");
+      wrapper.className = "range-control";
+      const output = document.createElement("output");
+      output.setAttribute("aria-hidden", "true");
+      input.replaceWith(wrapper);
+      wrapper.append(input, output);
+      updateRangeReadout(input);
+      input.addEventListener("input", () => updateRangeReadout(input));
+    });
+  }
+
   function svgNode(tag, attrs = {}, content) {
     const element = document.createElementNS(SVG_NS, tag);
     Object.entries(attrs).forEach(([key, value]) => element.setAttribute(key, String(value)));
@@ -527,6 +572,8 @@
     $("#current-section").textContent = tr($("#current-section").dataset.i18n || "navHome");
     $("#mobile-menu").setAttribute("aria-label", tr($("#mobile-menu").getAttribute("aria-expanded") === "true" ? "menuClose" : "menuOpen"));
     $("#theme-toggle").setAttribute("aria-label", tr(theme === "dark" ? "switchLight" : "switchDark"));
+    updateHeroMotionControl();
+    updateRangeReadouts();
     updateCoordinate();
     updateLines();
     updateCircle();
@@ -677,6 +724,7 @@
   }
 
   function updateCoordinate() {
+    updateRangeReadouts();
     drawGrid("coordinate-graph", "coordinate-grid", "coordinate-axes", coordinateView);
     const inputs = ["#coord-ax", "#coord-ay", "#coord-bx", "#coord-by"].map($);
     const valid = valuesFrom(inputs, -50, 50);
@@ -837,6 +885,7 @@
   }
 
   function updateLines() {
+    updateRangeReadouts();
     drawGrid("line-graph", "line-grid", "line-axes");
     const pointFields = ["#line-x1", "#line-y1", "#line-x2", "#line-y2"].map($);
     const pointValues = valuesFrom(pointFields, -50, 50);
@@ -907,6 +956,7 @@
   }
 
   function updateCircle() {
+    updateRangeReadouts();
     drawGrid("circle-graph", "circle-grid", "circle-axes");
     const inputs = ["#circle-h", "#circle-k", "#circle-r", "#circle-px", "#circle-py"].map($);
     const valid = valuesFrom(inputs, -50, 50);
@@ -1014,6 +1064,23 @@
   }
 
   function updateConic() {
+    const type = $("#conic-type").value;
+    const aInput = $("#conic-a");
+    const bInput = $("#conic-b");
+    bInput.min = "0.1";
+    bInput.max = "10";
+    bInput.step = "0.1";
+    if (type === "parabola") {
+      aInput.min = "-10";
+      aInput.max = "10";
+      aInput.step = "0.5";
+    } else {
+      aInput.min = "0.5";
+      aInput.max = "10";
+      aInput.step = "0.5";
+      if (Number(aInput.value) < 0.5) aInput.value = "0.5";
+    }
+    updateRangeReadouts();
     drawGrid("conic-graph", "conic-grid", "conic-axes");
     const conic = currentConic();
     const inputs = ["#conic-h", "#conic-k", "#conic-a", "#conic-b"].map($);
@@ -1059,6 +1126,7 @@
   }
 
   function updateVectors() {
+    updateRangeReadouts();
     drawGrid("vector-graph", "vector-grid", "vector-axes");
     const inputs = ["#vector-ax", "#vector-ay", "#vector-bx", "#vector-by"].map($);
     const valid = valuesFrom(inputs, -10, 10);
@@ -1348,6 +1416,48 @@
     updateVectors();
   }
 
+  function updateHeroMotionControl() {
+    const hero = $("#home .welcome-row");
+    const button = $("#hero-motion-toggle");
+    const paused = hero.classList.contains("hero-motion-paused");
+    const key = paused ? "playMotion" : "pauseMotion";
+    button.setAttribute("aria-pressed", String(paused));
+    button.setAttribute("aria-label", tr(key));
+    button.querySelector("[aria-hidden]").textContent = paused ? "▶" : "Ⅱ";
+    const label = button.querySelector("[data-i18n]");
+    label.dataset.i18n = key;
+    label.textContent = tr(key);
+  }
+
+  function setupHeroInteraction() {
+    const hero = $("#home .welcome-row");
+    $("#hero-motion-toggle").addEventListener("click", () => {
+      hero.classList.toggle("hero-motion-paused");
+      updateHeroMotionControl();
+    });
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    if (reducedMotion || !finePointer) return;
+
+    let frame = 0;
+    hero.addEventListener("pointermove", (event) => {
+      const bounds = hero.getBoundingClientRect();
+      const offsetX = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const offsetY = (event.clientY - bounds.top) / bounds.height - 0.5;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        hero.style.setProperty("--hero-shift-x", `${-offsetX * 8}px`);
+        hero.style.setProperty("--hero-shift-y", `${-offsetY * 8}px`);
+      });
+    });
+    hero.addEventListener("pointerleave", () => {
+      cancelAnimationFrame(frame);
+      hero.style.setProperty("--hero-shift-x", "0px");
+      hero.style.setProperty("--hero-shift-y", "0px");
+    });
+  }
+
   function initializeNavigation() {
     const links = $$(".side-link");
     const sections = links.map((link) => document.getElementById(link.dataset.section)).filter(Boolean);
@@ -1392,6 +1502,7 @@
     theme = settings.theme === "light" ? "light" : "dark";
     const stored = readStorage(STORAGE.progress, null);
     if (stored && Number.isFinite(stored.attempts) && Number.isFinite(stored.best) && stored.byTopic && typeof stored.byTopic === "object") savedProgress = stored;
+    initializeRangeControls();
     applyTheme();
     applyLanguage();
     [
@@ -1449,6 +1560,7 @@
       try { localStorage.removeItem(STORAGE.progress); } catch (error) { console.warn("Geometry Lab could not clear local storage:", error); }
       renderSavedProgress(); showToast(tr("progressCleared"));
     });
+    setupHeroInteraction();
     initializeNavigation();
     updateCoordinate(); updateLines(); updateCircle(); updateConic(); updateVectors(); updateQuizAvailability(); renderSavedProgress();
   }

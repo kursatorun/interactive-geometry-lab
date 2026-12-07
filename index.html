@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#111820">
   <meta name="description" content="Interactive analytical geometry lessons for first-year Computer Science students.">
   <title>Geometry Lab — Interactive analytical geometry</title>
-  <link rel="stylesheet" href="styles.css?v=2.1.0">
+  <link rel="stylesheet" href="styles.css?v=2.2.0">
   <script src="math.js?v=2.1.0" defer></script>
-  <script src="script.js?v=2.1.0" defer></script>
+  <script src="script.js?v=2.2.0" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skip">Skip to content</a>
@@ -55,11 +55,50 @@
       <main id="main-content">
         <section class="page-section overview-section" id="home" aria-labelledby="home-title">
           <div class="welcome-row">
+            <div class="hero-visual" aria-hidden="true">
+              <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <pattern id="hero-grid-pattern" width="48" height="48" patternUnits="userSpaceOnUse">
+                    <path d="M 48 0 L 0 0 0 48" class="hero-grid-line"/>
+                  </pattern>
+                  <radialGradient id="hero-glow">
+                    <stop offset="0" stop-color="#6c8cff" stop-opacity=".2"/>
+                    <stop offset="1" stop-color="#6c8cff" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect width="1200" height="520" fill="url(#hero-grid-pattern)" class="hero-grid"/>
+                <circle cx="850" cy="250" r="290" fill="url(#hero-glow)" class="hero-glow"/>
+                <g class="hero-orbit">
+                  <ellipse cx="850" cy="250" rx="250" ry="92" class="hero-orbit-line"/>
+                  <ellipse cx="850" cy="250" rx="185" ry="250" transform="rotate(48 850 250)" class="hero-orbit-line"/>
+                  <circle cx="1095" cy="245" r="5" class="hero-particle"/>
+                  <circle cx="735" cy="13" r="3" class="hero-particle hero-particle-cyan"/>
+                </g>
+                <path d="M470 365 C560 365 590 120 670 120 S770 380 850 380 940 170 1035 170" class="hero-curve"/>
+                <path d="M605 370 L735 270 L850 325 L965 170" class="hero-vector"/>
+                <g class="hero-wireframe">
+                  <path d="M850 115 L920 155 L920 235 L850 195 Z M850 115 L780 155 L780 235 L850 195 M780 155 L850 195 L920 155 M780 235 L850 275 L920 235 L920 155 M850 195 L850 275" class="hero-wire"/>
+                  <circle cx="850" cy="115" r="4" class="hero-node"/>
+                  <circle cx="780" cy="155" r="4" class="hero-node hero-node-cyan"/>
+                  <circle cx="920" cy="155" r="4" class="hero-node"/>
+                  <circle cx="850" cy="195" r="4" class="hero-node hero-node-cyan"/>
+                  <circle cx="780" cy="235" r="4" class="hero-node"/>
+                  <circle cx="920" cy="235" r="4" class="hero-node hero-node-cyan"/>
+                  <circle cx="850" cy="275" r="4" class="hero-node"/>
+                </g>
+                <circle cx="635" cy="90" r="2" class="hero-particle hero-particle-cyan"/>
+                <circle cx="1050" cy="390" r="3" class="hero-particle"/>
+                <circle cx="570" cy="270" r="2" class="hero-particle hero-particle-cyan"/>
+              </svg>
+            </div>
             <div class="welcome-copy">
               <p class="eyebrow"><span class="eyebrow-mark"></span><span data-i18n="overviewEyebrow">VIZJA UNIVERSITY · COMPUTER SCIENCE</span></p>
               <h1 id="home-title" data-i18n="heroTitle">See the math.<br><span>Move the ideas.</span></h1>
               <p class="hero-lede" data-i18n="heroLede">A visual, hands-on guide to analytical geometry. Explore points, lines, curves, and vectors—and build an intuition you can use in code.</p>
-              <a class="primary-button" href="#coordinates"><span data-i18n="startLearning">Start learning</span><span aria-hidden="true">↗</span></a>
+              <div class="hero-actions">
+                <a class="primary-button" href="#coordinates"><span data-i18n="startLearning">Start learning</span><span aria-hidden="true">↗</span></a>
+                <button class="hero-motion-toggle" id="hero-motion-toggle" type="button" aria-pressed="false" aria-label="Pause banner animation"><span aria-hidden="true">Ⅱ</span><span data-i18n="pauseMotion">Pause animation</span></button>
+              </div>
             </div>
             <div class="welcome-aside">
               <div class="mini-graph" aria-hidden="true">
